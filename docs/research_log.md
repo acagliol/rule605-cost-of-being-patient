@@ -103,6 +103,10 @@ Sections 7–8 no longer say Rule 605 “identifies” \(p\in[0,f]\); cohort-ass
 
 Added Anand, Samadi, Sokobin & Venkataraman (2026, RoF) to lit: OATS retail lifecycle vs Rule 605 aggregates. Midpoint missing diagnostic (`midpoint_missing_diagnostic.csv`): 2,625 dropped rows all have zero executions (0.54% of covered shares). Reproducibility commit prepared.
 
+## 2026-11-30 — Version-9 polish (assessment fixes)
+
+Abstract distinguishes stock–month 99.8% vs +OrderSize 98.9%. Title: *Measuring Patient Execution*. Midpoint frac-logit columns framed as conditional-on-observed-execution. VW Δu uses \(C_{\mathrm{IEX}}+C_{\mathrm{peer}}\); 400 stock-clustered bootstrap draws documented in text/table. `\FloatBarrier` before App.~C. Figure: matched IEX–NYSE Δu histogram.
+
 ## 2026-11-30 — Matched-stock comparability pivot
 
 Strategic emphasis: cross-venue Rule 605 comparability, not “patience loses.” `src/matched_venue_gap.py`: same stock–month (and +OrderSize) IEX vs NYSE/Arca; median Δu ≈ 0.99, IEX higher in ≈99.8% of pairs; VW Δu ≈ 0.96 with bootstrap CI excluding 0; top-10 symbols only 4.1% of IEX U; u–rel_fill corr 0.34. Essay reorganized: matched table as main result; unresolved wording; regulatory vs investor estimands; break-evens as secondary illustration.

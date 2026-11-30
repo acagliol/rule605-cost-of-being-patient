@@ -72,25 +72,39 @@ def aggregate(cells: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
     return g
 
 
-def paired_stats(left: pd.DataFrame, right: pd.DataFrame, keys: list[str], label: str) -> dict:
+def paired_frame(left: pd.DataFrame, right: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
     m = left.merge(right, on=keys, suffixes=("_L", "_R"))
     if m.empty:
-        return {"test": label, "n_pairs": 0}
+        return m
     m["du"] = m["u_L"] - m["u_R"]
+    # Combined covered shares of the pair (IEX + peer).
     m["w"] = m["C_L"] + m["C_R"]
-    # stock-clustered bootstrap of volume-weighted mean du
-    symbols = m["Symbol"].unique()
+    return m
+
+
+def paired_stats(left: pd.DataFrame, right: pd.DataFrame, keys: list[str], label: str) -> dict:
+    m = paired_frame(left, right, keys)
+    if m.empty:
+        return {"test": label, "n_pairs": 0}
+    # Stock-clustered bootstrap: resample unique symbols with replacement (400 draws).
+    # All month (and size) rows for a drawn symbol enter together.
+    codes, uniques = pd.factorize(m["Symbol"])
+    row_lists = [np.flatnonzero(codes == i) for i in range(len(uniques))]
+    du = m["du"].to_numpy(dtype=float)
+    w = m["w"].to_numpy(dtype=float)
     rng = np.random.default_rng(6052026)
-    boots = []
-    for _ in range(400):
-        draw = rng.choice(symbols, size=len(symbols), replace=True)
-        part = m.set_index("Symbol").loc[draw].reset_index()
-        boots.append(float(np.average(part["du"], weights=part["w"])))
+    boots = np.empty(400, dtype=float)
+    for b in range(400):
+        draw = rng.integers(0, len(uniques), size=len(uniques))
+        idx = np.concatenate([row_lists[i] for i in draw])
+        boots[b] = float(np.average(du[idx], weights=w[idx]))
     lo, hi = np.quantile(boots, [0.025, 0.975])
     return {
         "test": label,
         "n_pairs": len(m),
         "n_symbols": int(m["Symbol"].nunique()),
+        "weight": "C_IEX + C_peer",
+        "n_bootstrap": 400,
         "median_du": float(m["du"].median()),
         "mean_du": float(m["du"].mean()),
         "vw_du": float(np.average(m["du"], weights=m["w"])),
@@ -223,6 +237,25 @@ def main() -> None:
 
     out = pd.DataFrame(rows)
     out.to_csv(TABLES / "matched_unresolved_gap.csv", index=False)
+
+    # Distribution plot for the primary stock-month IEX-NYSE match
+    import matplotlib.pyplot as plt
+
+    FIGURES = Path("results/figures")
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    pair = paired_frame(iex_sm, nyse_sm, ["month", "Symbol"])
+    pair.to_csv(TABLES / "matched_iex_nyse_stock_month_pairs.csv", index=False)
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    ax.hist(pair["du"], bins=40, color="#2c7bb6", edgecolor="white", linewidth=0.4)
+    ax.axvline(pair["du"].median(), color="#d7191c", lw=1.5, label=f"Median = {pair['du'].median():.3f}")
+    ax.axvline(0.0, color="black", lw=0.8, ls="--")
+    ax.set_xlabel(r"$\Delta u = u_{\mathrm{IEX}}-u_{\mathrm{NYSE}}$ (stock–month pairs)")
+    ax.set_ylabel("Number of matched pairs")
+    ax.set_title("Matched unresolved-share gap, IEX vs NYSE")
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "matched_unresolved_gap_hist.png", dpi=160)
+    plt.close(fig)
 
     conc = concentration(iex_sm)
     conc.to_csv(TABLES / "iex_unresolved_concentration.csv", index=False)

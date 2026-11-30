@@ -14,8 +14,8 @@
 \setlength{\parskip}{0em}
 \setlength{\parindent}{1.2em}
 
-\title{\textbf{The Cost of Being Patient:\\[0.25em]
-Execution Quality and Non-Execution Risk\\ under the Revised SEC Rule 605}}
+\title{\textbf{Measuring Patient Execution:\\[0.25em]
+Cross-Venue Comparability under the Revised SEC Rule 605}}
 \author{Alejo Cagliolo\\[0.2em]
 {\normalsize Purdue University; Exchange student, Bocconi University}\\[0.55em]
 {\normalsize Individual research essay}\\
@@ -28,11 +28,11 @@ Execution Quality and Non-Execution Risk\\ under the Revised SEC Rule 605}}
 \maketitle
 \thispagestyle{plain}
 \pagestyle{myheadings}
-\markboth{The Cost of Being Patient}{Cagliolo, 21048}
+\markboth{Measuring Patient Execution}{Cagliolo, 21048}
 
 \begin{abstract}
 \noindent
-How comparable are passive-order dispositions across venues under the revised SEC Rule~605, and what can the disclosures identify about an investor's choice between immediate and patient execution? Using August--September 2026 detailed reports for IEX, NYSE, and NYSE Arca, I document a large cross-venue difference in the share of executable non-marketable limit-order (NMLO) covered shares that remain unresolved at the regular-hours reporting cutoff: about 95--96\% at IEX versus under 0.1\% at NYSE and Arca. The gap survives matching on stock, month, and order-size category (median paired IEX--NYSE difference \(\approx 0.99\); IEX higher in 99.8\% of matched cells) and is not concentrated in a few symbols. Rule~605 is designed to measure venue handling after an order becomes executable; investors evaluating submission-time strategies need a different object. Under a maintained cohort assumption, the files constrain but cannot fully determine that trade-off. Conditional cost calibrations illustrate the implication; they are secondary to the comparability finding.
+How comparable are passive-order dispositions across venues under the revised SEC Rule~605, and what can the disclosures identify about an investor's choice between immediate and patient execution? Using August--September 2026 detailed reports for IEX, NYSE, and NYSE Arca, I document a large cross-venue difference in the share of executable non-marketable limit-order (NMLO) covered shares that remain unresolved at the regular-hours reporting cutoff: about 95--96\% at IEX versus under 0.1\% at NYSE and Arca. Matched stock--month pairs yield a median IEX--NYSE difference of 0.994, with IEX higher in 99.8\% of those pairs; matching also on order-size category leaves the median unchanged and IEX higher in 98.9\% of cells. The gap is not concentrated in a few symbols. Rule~605 is designed to measure venue handling after an order becomes executable; investors evaluating submission-time strategies need a different object. Under a maintained cohort assumption, the files constrain but cannot fully determine that trade-off. Conditional cost calibrations illustrate the implication; they are secondary to the comparability finding.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Rule 605; execution quality; cross-venue comparability; limit orders; partial identification.
@@ -200,13 +200,21 @@ Arca & Executable NMLO & 0.016 & 0.984 & 0.000 & 16.7 realized \\
 
 \subsection{Matched-stock comparisons}
 
-A composition objection is that IEX may simply receive different securities or size buckets. Table~\ref{tab:match} pairs IEX with NYSE (and separately Arca) on the same symbol and month, and then also on OrderSize. The median paired difference in \(u\) is about 0.99; IEX's unresolved share is higher in 99.8\% of matched symbol-months versus NYSE (99.8\% versus Arca). Volume-weighted differences are about 0.96 (IEX--NYSE) and 0.94 (IEX--Arca), with stock-clustered bootstrap 95\% intervals that exclude zero. Matching on size category, excluding symbol-months with sub-dollar IEX execution midpoints, and dropping the ten largest IEX unresolved contributors leave the gap essentially unchanged. The top ten symbol-months account for only 4.1\% of IEX's unresolved mass; the top 100 for 17.9\%. Within IEX, symbol-months with higher \(u\) also tend to report higher relative-fill benchmarks (correlation \(0.34\)), so unresolved interest often coincides with high volumes of potentially price-compatible prints---still without identifying queue priority.
+A composition objection is that IEX may simply receive different securities or size buckets. Table~\ref{tab:match} and Figure~\ref{fig:match} pair IEX with NYSE (and separately Arca) on the same symbol and month, and then also on OrderSize. For stock--month matches versus NYSE, the median paired difference in \(u\) is 0.994 and IEX is higher in 99.8\% of pairs; versus Arca the corresponding share is also 99.8\%. When OrderSize is added to the match, the median remains 0.994 and IEX is higher in 98.9\% of cells. Volume-weighted means use pair weights \(C_{\mathrm{IEX}}+C_{\mathrm{peer}}\); stock-clustered bootstrap 95\% intervals (400 resamples of unique symbols, carrying all months for a drawn symbol) exclude zero. Excluding sub-dollar IEX execution midpoints and dropping the ten largest IEX unresolved contributors leave the gap essentially unchanged. The top ten symbol-months account for only 4.1\% of IEX's unresolved mass; the top 100 for 17.9\%. Within IEX, symbol-months with higher \(u\) also tend to report higher relative-fill benchmarks (correlation \(0.34\)), so unresolved interest often coincides with high volumes of potentially price-compatible prints---still without identifying queue priority.
 
 These comparisons do \emph{not} prove that reporting conventions cause the gap: unobserved customer instructions and order behavior can still differ across venues for the same ticker. They do establish that the disparity is not an artifact of pooling dissimilar stocks or a handful of residual-heavy names.
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{matched_unresolved_gap_hist.png}
+\caption{Distribution of \(\Delta u=u_{\mathrm{IEX}}-u_{\mathrm{NYSE}}\) for matched stock--month pairs. The mass near 1 reflects near-complete same-day cancellation at NYSE against persistently high unresolved shares at IEX.}
+\label{fig:match}
+\end{figure}
+\FloatBarrier
+
 \begin{table}[ht]
 \centering
-\caption{Matched unresolved-share gap \(\Delta u=u_{\mathrm{IEX}}-u_{\mathrm{peer}}\). Bootstrap CI is stock-clustered for the volume-weighted mean.}
+\caption{Matched unresolved-share gap \(\Delta u=u_{\mathrm{IEX}}-u_{\mathrm{peer}}\). VW uses weights \(C_{\mathrm{IEX}}+C_{\mathrm{peer}}\); 95\% CI from 400 stock-clustered bootstrap draws.}
 \label{tab:match}
 \scriptsize
 \begin{tabular}{lrrrrr}
@@ -297,7 +305,7 @@ NYSE & Half effective, \(C_f=0\) & 5.95 & 0.00 & 0.038 & yes \\
 \end{table}
 \FloatBarrier
 
-Table~\ref{tab:cfsens} varies the passive-cost proxy at full \(C_m\), including sign-flipped scenarios (\(C_f=-RS/2\), \(C_f=-RS\)) that reverse the reported-order RS for sensitivity only. The primary reading keeps positive RS as a customer-side cost. None of these transforms identifies submission-time implementation shortfall. On NYSE, \(C_f=0\) and the negative calibrations flip the uncertain-IOC comparison. IEX remains a scenario-robust rejection under every listed scenario. At \(C_n=20\), Arca still has \(C_m>20\), so no interior dual-benchmark label is applied. Figure~\ref{fig:region} separates the same-day identified region (panel~A, recorded executed-share fraction \(f\)) from a hypothetical later-fill scenario that adds the unresolved remainder to \(f\) (panel~B). Rejection in a cell concerns whether that cell's \(qf\) (or scenario fill) clears \(p^{*}\).
+Table~\ref{tab:cfsens} varies the passive-cost proxy at full \(C_m\), including sign-flipped scenarios (\(C_f=-RS/2\), \(C_f=-RS\)) that reverse the reported-order RS for sensitivity only. The primary reading keeps positive RS as a customer-side cost. None of these transforms identifies submission-time implementation shortfall. On NYSE, \(C_f=0\) and the negative calibrations flip the uncertain-IOC comparison. IEX remains a scenario-robust rejection under every listed scenario. At \(C_n=20\), Arca still has \(C_m>20\), so no interior dual-benchmark label is applied. A two-panel break-even region under same-day \(f\) versus a hypothetical later-fill base is archived at \texttt{results/figures/nmlo\_decision\_region.png}; it is illustrative only and is not a tightening of \(p\in[0,f]\).
 
 \begin{table}[ht]
 \centering
@@ -319,14 +327,6 @@ NYSE & \(C_f=-RS\) & $-5.25$ & 0.321 & 0.017 & no \\
 \bottomrule
 \end{tabular}
 \end{table}
-\FloatBarrier
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{nmlo_decision_region.png}
-\caption{IEX completed-take region. Panel~A uses the same-day recorded fill \(f\). Panel~B is a hypothetical scenario that treats recorded executions plus the unresolved remainder as the fill base; it is not a tightening of \(p\in[0,f]\). In each panel, robust rejection means \(qf<p^{*}\) even at \(q=1\); ambiguity means the ranking depends on \(q\); preferred means that cell's \(qf\) already beats a completed take.}
-\label{fig:region}
-\end{figure}
 \FloatBarrier
 
 \subsection{Liquidity cross-section}
@@ -356,7 +356,7 @@ Q & \(C_m\) & \(C_f\) & \(f\) & \(f_m\) & \(p^{*}_{\mathrm{cert}}\) & \(p^{*}_{\
 
 Table~\ref{tab:reg} reports OLS of the IEX symbol-month NMLO executed/covered share on liquidity-quintile indicators (quintile~1 omitted), with and without log covered shares, and a September dummy; standard errors are clustered by symbol. Mean dependent variable: 0.011. \(N=22{,}288\) symbol-months; 12,127 clusters. With log covered shares, \(R^{2}=0.082\); without, \(R^{2}=0.018\). Quintiles~2--4 have statistically lower equal-weighted fills than quintile~1 in the baseline specification. Quintile~5 has a \emph{higher} conditional executed-share fraction (\(t=3.04\) with size; \(t=10.77\) without). That non-monotonicity is descriptive, not a claim that illiquid names are ``easier'' to fill.
 
-Composition clarifies the pattern. Equal-weighted mean fills rise from 0.81\% in Q1 to 2.26\% in Q5, but share-weighted fills fall from 0.44\% to 0.27\%. Q5 symbol-months have far smaller covered size (median \(8.6\times10^{5}\) versus \(1.7\times10^{7}\) in Q1), lower midpoints (median \$3.09 versus \$48.85), and a 17.6\% share of sub-dollar execution midpoints (versus essentially zero in Q1). Table~\ref{tab:frac} reports fractional-logit estimates (Bernoulli quasi-likelihood; symbol-clustered SE). On the full sample the Q5 coefficient is positive. The 2,625 symbol-months dropped when requiring a non-missing midpoint (11.8\% of rows) all have zero executed shares: Rule~605 execution midpoints are undefined without a fill, so the common-sample restriction removes pure non-execution cells. Those cells are only 0.54\% of covered shares (median covered size \(7.1\times10^{4}\)). Restricting to the remaining 19,663 observations---without adding the midpoint control---drives the Q5 coefficient to essentially zero. Adding \(\log(\mathrm{midpoint})\) on that common sample then turns Q5 sharply negative; excluding sub-dollar months similarly yields a negative Q5. The full-sample premium is therefore \emph{consistent with} sample composition and price effects; it is not a causal decomposition, and it does not imply that illiquid names fill more easily on a share-weighted basis. Log covered shares remain partly mechanical as a regressor; share-weighted break-evens stay the primary decision objects.
+Composition clarifies the pattern. Equal-weighted mean fills rise from 0.81\% in Q1 to 2.26\% in Q5, but share-weighted fills fall from 0.44\% to 0.27\%. Q5 symbol-months have far smaller covered size (median \(8.6\times10^{5}\) versus \(1.7\times10^{7}\) in Q1), lower midpoints (median \$3.09 versus \$48.85), and a 17.6\% share of sub-dollar execution midpoints (versus essentially zero in Q1). Table~\ref{tab:frac} reports fractional-logit estimates (Bernoulli quasi-likelihood; symbol-clustered SE). On the full sample the Q5 coefficient is positive. The 2,625 symbol-months dropped when requiring a non-missing midpoint (11.8\% of rows) all have zero executed shares: Rule~605 execution midpoints are undefined without a fill, so the common-sample restriction selects partly on the dependent variable by removing pure non-execution cells (0.54\% of covered shares). Columns that add \(\log(\mathrm{midpoint})\) are therefore \emph{conditional-on-observed-execution} sensitivity analyses, not estimates of how price affects fills in the original population. On that selected sample the Q5 coefficient is about zero before the price control and sharply negative after it; excluding sub-dollar months similarly yields a negative Q5. None of these columns should be read as evidence that illiquid stocks generally have lower execution probabilities. Log covered shares remain partly mechanical as a regressor; share-weighted venue comparisons stay the primary objects.
 
 \begin{table}[ht]
 \centering
@@ -385,7 +385,7 @@ September & $-0.0003$ & $-0.69$ & 0.0003 & 0.66 \\
 
 \begin{table}[ht]
 \centering
-\caption{Fractional logit, IEX NMLO executed/covered. Q5 coefficient; symbol-clustered SE.}
+\caption{Fractional logit, IEX NMLO executed/covered. Q5 coefficient; symbol-clustered SE. Midpoint columns are conditional on observed execution.}
 \label{tab:frac}
 \small
 \begin{tabular}{lrrrr}
@@ -545,6 +545,7 @@ Arca & 202609 & 873336955842 & 12919423781 & 19916119 & 860315760080 & 81855862 
 \bottomrule
 \end{tabular}
 \end{table}
+\FloatBarrier
 
 \section{CRSP robustness}
 \label{app:crsp}
@@ -573,6 +574,7 @@ Close spr. & 5 & 2011 & 52.6 & 39.6 & 0.0029 & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
+\FloatBarrier
 
 \section{Reproduce}
 
