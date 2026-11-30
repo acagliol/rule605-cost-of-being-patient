@@ -103,6 +103,10 @@ Sections 7–8 no longer say Rule 605 “identifies” \(p\in[0,f]\); cohort-ass
 
 Added Anand, Samadi, Sokobin & Venkataraman (2026, RoF) to lit: OATS retail lifecycle vs Rule 605 aggregates. Midpoint missing diagnostic (`midpoint_missing_diagnostic.csv`): 2,625 dropped rows all have zero executions (0.54% of covered shares). Reproducibility commit prepared.
 
+## 2026-11-30 — Independent raw-file audit (pre-submission)
+
+Paused essay edits. `src/raw_file_audit.py` re-downloaded IEX/NYSE Aug–Sep into `audit_independent/` (SHA match), streamed 55-field text without preprocess imports. Committed `field_reconciliation_nmlo.csv` **exact match** after dropping pandas `NA`-sentinel ticker rows (literal symbol `NA`; ~0.002% of Aug C; does not change \(u\)). IEX summary CSV cannot reconcile disposition totals. Non-IOC residuals high / IOC near zero on IEX; NYSE `LNNNN` almost all cancelled. AAPL/MSFT/SPY cells show the same pattern. FAQ 30 allows uncancelled EOD remainder—DAY-expiration coding remains the leading interpretive risk. Write-up: `docs/raw_file_audit.md`. **No essay changes.**
+
 ## 2026-11-30 — Version 9 frozen (submission)
 
 Freeze at `48777a6`. Provisional 92/100 assessment; no further research/revisions. Full reproduce pipeline + pytest (8 passed) verified against that commit. Submission PDF: `paper/essay.pdf` (17 pp). Private GitHub backup only.

@@ -1,0 +1,981 @@
+{
+  "purpose": "Independent raw extraction of IEX/NYSE Rule 605 detailed files",
+  "imports_forbidden": [
+    "src.preprocess",
+    "src.empirical",
+    "src.matched_venue_gap",
+    "src.v5_polish"
+  ],
+  "faq30_note": "Staff FAQ 30 (1 Apr 2026): orders left unexecuted and uncancelled at the end of regular trading hours on the day of coverage are reported as received; remaining quantity is NOT treated as cancelled. Each day begins with a clean slate. Therefore a venue that codes DAY expiration as a cancel will show low U; a venue that leaves end-of-regular-hours DAY remnants uncancelled will show high U. That coding difference is allowed by the FAQ and would survive stock matching.",
+  "downloads": {
+    "IEX_202608": {
+      "url": "https://storage.googleapis.com/iex/regulation/605/reports/IEXG_202608.zip",
+      "path": "C:\\Users\\alejo\\Downloads\\Market Structure\\Project\\data\\raw\\rule605\\audit_independent\\IEXG_202608.zip",
+      "forced": false,
+      "bytes": 28378545,
+      "sha256": "4130e2e0aff1f0a30fbdadfa3662f205769f64d5c1b446e09ae3de548fb467bc"
+    },
+    "NYSE_202608": {
+      "url": "https://public.s3.com/rule605/nyse/XNYS202608.zip",
+      "path": "C:\\Users\\alejo\\Downloads\\Market Structure\\Project\\data\\raw\\rule605\\audit_independent\\XNYS202608.zip",
+      "forced": false,
+      "bytes": 29285778,
+      "sha256": "386c3a63548e028ac601d261f14b08107d179876f8e6768d86b5431f393a2a5d"
+    },
+    "IEX_202609": {
+      "url": "https://storage.googleapis.com/iex/regulation/605/reports/IEXG_202609.zip",
+      "path": "C:\\Users\\alejo\\Downloads\\Market Structure\\Project\\data\\raw\\rule605\\audit_independent\\IEXG_202609.zip",
+      "forced": false,
+      "bytes": 29595176,
+      "sha256": "5274e5b5f82a81b4401d3ecd5ab8cc147b975f751c563128f0426a63a2e41856"
+    },
+    "NYSE_202609": {
+      "url": "https://public.s3.com/rule605/nyse/XNYS202609.zip",
+      "path": "C:\\Users\\alejo\\Downloads\\Market Structure\\Project\\data\\raw\\rule605\\audit_independent\\XNYS202609.zip",
+      "forced": false,
+      "bytes": 30689521,
+      "sha256": "757434cf2bc631670c89f20aba2c7f68aac5a60c201841a625f505849007b598"
+    }
+  },
+  "iex": {
+    "202608": {
+      "zip_members": [
+        "IEXG202608.csv",
+        "IEXG202608.pdf",
+        "IEXG202608.txt"
+      ],
+      "n_data_rows": 396821,
+      "neg_residual_rows_round": 0,
+      "blank_symbol_lnnnn_round": {
+        "rows": 5,
+        "C": 5121738.0,
+        "K": 100.0,
+        "X": 776.0,
+        "A": 0.0,
+        "note": "includes literal ticker NA dropped by pandas NA sentinel"
+      },
+      "by_ordertype_round": [
+        {
+          "OrderType": "LNNNN",
+          "rows": 40337,
+          "C": 281280671029.0,
+          "X": 953455027.0,
+          "A": 331173.0,
+          "K": 12587673595.0,
+          "U": 267739211234.0,
+          "u": 0.9518578374210296,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 24285
+        },
+        {
+          "OrderType": "LNNYN",
+          "rows": 48894,
+          "C": 204562831596.0,
+          "X": 89034865.0,
+          "A": 113409.0,
+          "K": 202631835837.0,
+          "U": 1841847485.0,
+          "u": 0.009003822789457395,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 47893
+        },
+        {
+          "OrderType": "LNYNN",
+          "rows": 29337,
+          "C": 5009195073.0,
+          "X": 138253376.0,
+          "A": 79484.0,
+          "K": 52401704.0,
+          "U": 4818460509.0,
+          "u": 0.9619231111545095,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 8128
+        },
+        {
+          "OrderType": "LNYYN",
+          "rows": 57427,
+          "C": 521031129174.0,
+          "X": 2281162925.0,
+          "A": 216989.0,
+          "K": 518746839142.0,
+          "U": 2910118.0,
+          "u": 5.585305439645156e-06,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 57403
+        },
+        {
+          "OrderType": "LYNNN",
+          "rows": 19030,
+          "C": 2201495076.0,
+          "X": 131126166.0,
+          "A": 13454044.0,
+          "K": 91296496.0,
+          "U": 1965618370.0,
+          "u": 0.8928561282868842,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 4241
+        },
+        {
+          "OrderType": "LYNYN",
+          "rows": 47899,
+          "C": 88425769084.0,
+          "X": 7004337798.0,
+          "A": 136570137.0,
+          "K": 81280546814.0,
+          "U": 4314335.0,
+          "u": 4.8790471880449245e-05,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 47005
+        },
+        {
+          "OrderType": "MXXNN",
+          "rows": 180,
+          "C": 2381643.0,
+          "X": 160431.0,
+          "A": 9002.0,
+          "K": 2212210.0,
+          "U": 0.0,
+          "u": 0.0,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 97
+        }
+      ],
+      "symbols_lnnnn_round": [
+        {
+          "Symbol": "AAPL",
+          "rows": 4,
+          "C": 394423921.0,
+          "X": 1421480.0,
+          "A": 200.0,
+          "K": 157105.0,
+          "U": 392845136.0,
+          "u": 0.9959972382101034,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "9097319",
+            "CvrdOrderCnclQty": "15626",
+            "CvrdOrderExctdQty": "361949",
+            "CvrdOrderExctdAwayQty": "40",
+            "OrderSize": "10000"
+          }
+        },
+        {
+          "Symbol": "MSFT",
+          "rows": 4,
+          "C": 243408083.0,
+          "X": 908528.0,
+          "A": 16.0,
+          "K": 88808.0,
+          "U": 242410731.0,
+          "u": 0.9959025518474668,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "1799387",
+            "CvrdOrderCnclQty": "640",
+            "CvrdOrderExctdQty": "195452",
+            "CvrdOrderExctdAwayQty": "16",
+            "OrderSize": "10000"
+          }
+        },
+        {
+          "Symbol": "SPY",
+          "rows": 3,
+          "C": 112141292.0,
+          "X": 1385928.0,
+          "A": 206.0,
+          "K": 40873.0,
+          "U": 110714285.0,
+          "u": 0.9872749192153056,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "39515074",
+            "CvrdOrderCnclQty": "2229",
+            "CvrdOrderExctdQty": "335366",
+            "CvrdOrderExctdAwayQty": "40",
+            "OrderSize": "20000"
+          }
+        }
+      ],
+      "lnnnn": {
+        "OrderType": "LNNNN",
+        "rows": 40337,
+        "C": 281280671029.0,
+        "X": 953455027.0,
+        "A": 331173.0,
+        "K": 12587673595.0,
+        "U": 267739211234.0,
+        "u": 0.9518578374210296,
+        "blank_cancel_rows": 0,
+        "blank_cancel_share_of_rows": 0.0,
+        "blank_cancel_covered": 0.0,
+        "blank_cancel_covered_share": 0.0,
+        "nonzero_cancel_rows": 24285
+      }
+    },
+    "202609": {
+      "zip_members": [
+        "IEXG202609.zip",
+        "IEXG202609.csv",
+        "IEXG202609.pdf",
+        "IEXG202609.zip::IEXG202609.txt"
+      ],
+      "n_data_rows": 430282,
+      "neg_residual_rows_round": 0,
+      "blank_symbol_lnnnn_round": {
+        "rows": 3,
+        "C": 850450.0,
+        "K": 600.0,
+        "X": 302.0,
+        "A": 0.0,
+        "note": "includes literal ticker NA dropped by pandas NA sentinel"
+      },
+      "by_ordertype_round": [
+        {
+          "OrderType": "LNNNN",
+          "rows": 44172,
+          "C": 285755624533.0,
+          "X": 986043816.0,
+          "A": 223209.0,
+          "K": 9401596784.0,
+          "U": 275367760724.0,
+          "u": 0.9636477363272323,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 26367
+        },
+        {
+          "OrderType": "LNNYN",
+          "rows": 54365,
+          "C": 235079775718.0,
+          "X": 81356653.0,
+          "A": 94696.0,
+          "K": 233366833308.0,
+          "U": 1631491061.0,
+          "u": 0.006940159169443504,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 53162
+        },
+        {
+          "OrderType": "LNYNN",
+          "rows": 31145,
+          "C": 4489087010.0,
+          "X": 116320145.0,
+          "A": 55206.0,
+          "K": 52397296.0,
+          "U": 4320314363.0,
+          "u": 0.9624037924361818,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 7997
+        },
+        {
+          "OrderType": "LNYYN",
+          "rows": 64438,
+          "C": 543054008770.0,
+          "X": 2398082285.0,
+          "A": 191582.0,
+          "K": 540653291303.0,
+          "U": 2443600.0,
+          "u": 4.499736601769455e-06,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 64413
+        },
+        {
+          "OrderType": "LYNNN",
+          "rows": 18239,
+          "C": 851517036.0,
+          "X": 140444194.0,
+          "A": 12468572.0,
+          "K": 100862339.0,
+          "U": 597741931.0,
+          "u": 0.7019729561817011,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 4821
+        },
+        {
+          "OrderType": "LYNYN",
+          "rows": 53770,
+          "C": 98169750697.0,
+          "X": 7426522802.0,
+          "A": 138765375.0,
+          "K": 90587740379.0,
+          "U": 16722141.0,
+          "u": 0.00017033903907541468,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 52648
+        },
+        {
+          "OrderType": "MXXNN",
+          "rows": 196,
+          "C": 1813941.0,
+          "X": 157145.0,
+          "A": 10318.0,
+          "K": 1645918.0,
+          "U": 560.0,
+          "u": 0.0003087200741369207,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 112
+        }
+      ],
+      "symbols_lnnnn_round": [
+        {
+          "Symbol": "AAPL",
+          "rows": 4,
+          "C": 414614303.0,
+          "X": 1746363.0,
+          "A": 186.0,
+          "K": 142018.0,
+          "U": 412725736.0,
+          "u": 0.9954450027740601,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "6644274",
+            "CvrdOrderCnclQty": "2512",
+            "CvrdOrderExctdQty": "452436",
+            "CvrdOrderExctdAwayQty": "26",
+            "OrderSize": "10000"
+          }
+        },
+        {
+          "Symbol": "MSFT",
+          "rows": 4,
+          "C": 252901037.0,
+          "X": 678776.0,
+          "A": 0.0,
+          "K": 58589.0,
+          "U": 252163672.0,
+          "u": 0.9970843733630084,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "1432761",
+            "CvrdOrderCnclQty": "280",
+            "CvrdOrderExctdQty": "92919",
+            "CvrdOrderExctdAwayQty": "0",
+            "OrderSize": "10000"
+          }
+        },
+        {
+          "Symbol": "SPY",
+          "rows": 3,
+          "C": 107066434.0,
+          "X": 1565846.0,
+          "A": 80.0,
+          "K": 54104.0,
+          "U": 105446404.0,
+          "u": 0.9848689272680923,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "24566576",
+            "CvrdOrderCnclQty": "1561",
+            "CvrdOrderExctdQty": "416788",
+            "CvrdOrderExctdAwayQty": "0",
+            "OrderSize": "20000"
+          }
+        }
+      ],
+      "lnnnn": {
+        "OrderType": "LNNNN",
+        "rows": 44172,
+        "C": 285755624533.0,
+        "X": 986043816.0,
+        "A": 223209.0,
+        "K": 9401596784.0,
+        "U": 275367760724.0,
+        "u": 0.9636477363272323,
+        "blank_cancel_rows": 0,
+        "blank_cancel_share_of_rows": 0.0,
+        "blank_cancel_covered": 0.0,
+        "blank_cancel_covered_share": 0.0,
+        "nonzero_cancel_rows": 26367
+      }
+    }
+  },
+  "nyse": {
+    "202608": {
+      "zip_members": [
+        "XNYS202608.txt"
+      ],
+      "n_data_rows": 403280,
+      "neg_residual_rows_round": 0,
+      "blank_symbol_lnnnn_round": {
+        "rows": 2,
+        "C": 21802.0,
+        "K": 20379.0,
+        "X": 1423.0,
+        "A": 0.0,
+        "note": "includes literal ticker NA dropped by pandas NA sentinel"
+      },
+      "by_ordertype_round": [
+        {
+          "OrderType": "LNNNN",
+          "rows": 43006,
+          "C": 267382470327.0,
+          "X": 8055797805.0,
+          "A": 10187067.0,
+          "K": 259162992786.0,
+          "U": 153492669.0,
+          "u": 0.0005740565894700707,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 42495
+        },
+        {
+          "OrderType": "LNNYN",
+          "rows": 45556,
+          "C": 223109785046.0,
+          "X": 144053249.0,
+          "A": 72343.0,
+          "K": 222965654063.0,
+          "U": 5391.0,
+          "u": 2.416299221877921e-08,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 45551
+        },
+        {
+          "OrderType": "LNYNN",
+          "rows": 29588,
+          "C": 2951004871.0,
+          "X": 447730510.0,
+          "A": 169202.0,
+          "K": 2495919834.0,
+          "U": 7185325.0,
+          "u": 0.0024348739883865815,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 27814
+        },
+        {
+          "OrderType": "LNYYN",
+          "rows": 48853,
+          "C": 90034132674.0,
+          "X": 390921054.0,
+          "A": 155030.0,
+          "K": 89643056445.0,
+          "U": 145.0,
+          "u": 1.6105003257489368e-09,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 48833
+        },
+        {
+          "OrderType": "LYNNN",
+          "rows": 21016,
+          "C": 12424120888.0,
+          "X": 1124182736.0,
+          "A": 26776940.0,
+          "K": 11271680545.0,
+          "U": 1480667.0,
+          "u": 0.00011917680239493818,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 16070
+        },
+        {
+          "OrderType": "LYNYN",
+          "rows": 50931,
+          "C": 229526298092.0,
+          "X": 12155330692.0,
+          "A": 98777579.0,
+          "K": 217272080480.0,
+          "U": 109341.0,
+          "u": 4.7637678518290455e-07,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 50587
+        },
+        {
+          "OrderType": "MXXNN",
+          "rows": 2680,
+          "C": 9035295.0,
+          "X": 5421098.0,
+          "A": 3521724.0,
+          "K": 89173.0,
+          "U": 3300.0,
+          "u": 0.00036523433933258404,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 57
+        }
+      ],
+      "symbols_lnnnn_round": [
+        {
+          "Symbol": "AAPL",
+          "rows": 4,
+          "C": 14187682.0,
+          "X": 3772140.0,
+          "A": 1466.0,
+          "K": 10394961.0,
+          "U": 19115.0,
+          "u": 0.0013472954919626758,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "5649464",
+            "CvrdOrderCnclQty": "4316502",
+            "CvrdOrderExctdQty": "1331819",
+            "CvrdOrderExctdAwayQty": "241",
+            "OrderSize": "10000"
+          }
+        },
+        {
+          "Symbol": "MSFT",
+          "rows": 4,
+          "C": 8041817.0,
+          "X": 2225731.0,
+          "A": 120.0,
+          "K": 5784663.0,
+          "U": 31303.0,
+          "u": 0.0038925282681762092,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "1346041",
+            "CvrdOrderCnclQty": "908568",
+            "CvrdOrderExctdQty": "436119",
+            "CvrdOrderExctdAwayQty": "120",
+            "OrderSize": "10000"
+          }
+        },
+        {
+          "Symbol": "SPY",
+          "rows": 3,
+          "C": 450468307.0,
+          "X": 13977772.0,
+          "A": 3758.0,
+          "K": 436452389.0,
+          "U": 34388.0,
+          "u": 7.633833383088591e-05,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "51249807",
+            "CvrdOrderCnclQty": "48469456",
+            "CvrdOrderExctdQty": "2778180",
+            "CvrdOrderExctdAwayQty": "4",
+            "OrderSize": "20000"
+          }
+        }
+      ],
+      "lnnnn": {
+        "OrderType": "LNNNN",
+        "rows": 43006,
+        "C": 267382470327.0,
+        "X": 8055797805.0,
+        "A": 10187067.0,
+        "K": 259162992786.0,
+        "U": 153492669.0,
+        "u": 0.0005740565894700707,
+        "blank_cancel_rows": 0,
+        "blank_cancel_share_of_rows": 0.0,
+        "blank_cancel_covered": 0.0,
+        "blank_cancel_covered_share": 0.0,
+        "nonzero_cancel_rows": 42495
+      }
+    },
+    "202609": {
+      "zip_members": [
+        "XNYS202609.txt"
+      ],
+      "n_data_rows": 436246,
+      "neg_residual_rows_round": 0,
+      "blank_symbol_lnnnn_round": {
+        "rows": 3,
+        "C": 10734.0,
+        "K": 9627.0,
+        "X": 1107.0,
+        "A": 0.0,
+        "note": "includes literal ticker NA dropped by pandas NA sentinel"
+      },
+      "by_ordertype_round": [
+        {
+          "OrderType": "LNNNN",
+          "rows": 45795,
+          "C": 333561595275.0,
+          "X": 8241984631.0,
+          "A": 10160147.0,
+          "K": 325117409872.0,
+          "U": 192040625.0,
+          "u": 0.0005757276248834189,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 45306
+        },
+        {
+          "OrderType": "LNNYN",
+          "rows": 49494,
+          "C": 230152880709.0,
+          "X": 191365017.0,
+          "A": 62557.0,
+          "K": 229961445726.0,
+          "U": 7409.0,
+          "u": 3.219164573207219e-08,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 49490
+        },
+        {
+          "OrderType": "LNYNN",
+          "rows": 31480,
+          "C": 3657919127.0,
+          "X": 418120154.0,
+          "A": 181308.0,
+          "K": 3231753756.0,
+          "U": 7863909.0,
+          "u": 0.0021498312912263573,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 29787
+        },
+        {
+          "OrderType": "LNYYN",
+          "rows": 53968,
+          "C": 101729747667.0,
+          "X": 367077200.0,
+          "A": 143379.0,
+          "K": 101362524547.0,
+          "U": 2541.0,
+          "u": 2.4977944586254706e-08,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 53949
+        },
+        {
+          "OrderType": "LYNNN",
+          "rows": 22582,
+          "C": 15913321087.0,
+          "X": 1260082369.0,
+          "A": 30505171.0,
+          "K": 14620615621.0,
+          "U": 2117926.0,
+          "u": 0.00013309138855560377,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 17498
+        },
+        {
+          "OrderType": "LYNYN",
+          "rows": 56066,
+          "C": 231322366817.0,
+          "X": 12425128790.0,
+          "A": 121960188.0,
+          "K": 218775148179.0,
+          "U": 129660.0,
+          "u": 5.605164852155196e-07,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 55593
+        },
+        {
+          "OrderType": "MXXNN",
+          "rows": 2608,
+          "C": 11575347.0,
+          "X": 5868680.0,
+          "A": 5253468.0,
+          "K": 450366.0,
+          "U": 2833.0,
+          "u": 0.00024474428282797916,
+          "blank_cancel_rows": 0,
+          "blank_cancel_share_of_rows": 0.0,
+          "blank_cancel_covered": 0.0,
+          "blank_cancel_covered_share": 0.0,
+          "nonzero_cancel_rows": 64
+        }
+      ],
+      "symbols_lnnnn_round": [
+        {
+          "Symbol": "AAPL",
+          "rows": 4,
+          "C": 12391175.0,
+          "X": 4156435.0,
+          "A": 768.0,
+          "K": 8211045.0,
+          "U": 22927.0,
+          "u": 0.001850268437012632,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "4488385",
+            "CvrdOrderCnclQty": "3133615",
+            "CvrdOrderExctdQty": "1353374",
+            "CvrdOrderExctdAwayQty": "3",
+            "OrderSize": "10000"
+          }
+        },
+        {
+          "Symbol": "MSFT",
+          "rows": 4,
+          "C": 6662038.0,
+          "X": 1523632.0,
+          "A": 70.0,
+          "K": 5121691.0,
+          "U": 16645.0,
+          "u": 0.0024984846979257697,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "1023080",
+            "CvrdOrderCnclQty": "818212",
+            "CvrdOrderExctdQty": "204271",
+            "CvrdOrderExctdAwayQty": "0",
+            "OrderSize": "10000"
+          }
+        },
+        {
+          "Symbol": "SPY",
+          "rows": 3,
+          "C": 432620103.0,
+          "X": 12245250.0,
+          "A": 6913.0,
+          "K": 420322779.0,
+          "U": 45161.0,
+          "u": 0.00010438950868633121,
+          "blank_cancel_rows": 0,
+          "example_row": {
+            "LotSizeFlag": "ROUND",
+            "OrderType": "LNNNN",
+            "CvrdOrderQty": "52783785",
+            "CvrdOrderCnclQty": "49920444",
+            "CvrdOrderExctdQty": "2860400",
+            "CvrdOrderExctdAwayQty": "60",
+            "OrderSize": "20000"
+          }
+        }
+      ],
+      "lnnnn": {
+        "OrderType": "LNNNN",
+        "rows": 45795,
+        "C": 333561595275.0,
+        "X": 8241984631.0,
+        "A": 10160147.0,
+        "K": 325117409872.0,
+        "U": 192040625.0,
+        "u": 0.0005757276248834189,
+        "blank_cancel_rows": 0,
+        "blank_cancel_share_of_rows": 0.0,
+        "blank_cancel_covered": 0.0,
+        "blank_cancel_covered_share": 0.0,
+        "nonzero_cancel_rows": 45306
+      }
+    }
+  },
+  "iex_summary": {
+    "202608": {
+      "has_summary_csv": true,
+      "summary_name": "IEXG202608.csv",
+      "n_rows": 35,
+      "columns": [
+        "DsgntParticipant",
+        "RprtEntityCd",
+        "RptDate",
+        "Sp500",
+        "OrderSize",
+        "OrderType",
+        "AvgOrderQty",
+        "AvgOrderSize",
+        "ExctdOrderMidPtAvg",
+        "PctExctdAtQuotOrBetter",
+        "PctExctdPI",
+        "WghtdAvgPctPI",
+        "AvgEffctvSprdPct",
+        "AvgPctQuotSprd",
+        "AvgEFQPct",
+        "AvgRealSprdPct15sec",
+        "AvgRealSprdPct1min",
+        "WghtdAvgExctnTime"
+      ],
+      "disposition_like_columns": [
+        "AvgOrderQty",
+        "ExctdOrderMidPtAvg",
+        "PctExctdAtQuotOrBetter",
+        "PctExctdPI"
+      ],
+      "pdf": [
+        "IEXG202608.pdf"
+      ],
+      "note": "IEX summary CSV uses order-type labels M/ML/... and average spreads; it does not publish CvrdOrderQty / CvrdOrderCnclQty cell totals comparable to the detailed LNNNN reconciliation."
+    },
+    "202609": {
+      "has_summary_csv": true,
+      "summary_name": "IEXG202609.csv",
+      "n_rows": 36,
+      "columns": [
+        "DsgntParticipant",
+        "RprtEntityCd",
+        "RptDate",
+        "Sp500",
+        "OrderSize",
+        "OrderType",
+        "AvgOrderQty",
+        "AvgOrderSize",
+        "ExctdOrderMidPtAvg",
+        "PctExctdAtQuotOrBetter",
+        "PctExctdPI",
+        "WghtdAvgPctPI",
+        "AvgEffctvSprdPct",
+        "AvgPctQuotSprd",
+        "AvgEFQPct",
+        "AvgRealSprdPct15sec",
+        "AvgRealSprdPct1min",
+        "WghtdAvgExctnTime"
+      ],
+      "disposition_like_columns": [
+        "AvgOrderQty",
+        "ExctdOrderMidPtAvg",
+        "PctExctdAtQuotOrBetter",
+        "PctExctdPI"
+      ],
+      "pdf": [
+        "IEXG202609.pdf"
+      ],
+      "note": "IEX summary CSV uses order-type labels M/ML/... and average spreads; it does not publish CvrdOrderQty / CvrdOrderCnclQty cell totals comparable to the detailed LNNNN reconciliation."
+    }
+  },
+  "committed_compare": [
+    {
+      "month": "202608",
+      "status": "ok",
+      "diffs": {
+        "C": {
+          "committed": 281280671029.0,
+          "independent": 281280671029.0,
+          "abs_diff": 0.0
+        },
+        "X_receiving": {
+          "committed": 953455027.0,
+          "independent": 953455027.0,
+          "abs_diff": 0.0
+        },
+        "X_away": {
+          "committed": 331173.0,
+          "independent": 331173.0,
+          "abs_diff": 0.0
+        },
+        "K": {
+          "committed": 12587673595.0,
+          "independent": 12587673595.0,
+          "abs_diff": 0.0
+        },
+        "U": {
+          "committed": 267739211234.0,
+          "independent": 267739211234.0,
+          "abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "month": "202609",
+      "status": "ok",
+      "diffs": {
+        "C": {
+          "committed": 285755624533.0,
+          "independent": 285755624533.0,
+          "abs_diff": 0.0
+        },
+        "X_receiving": {
+          "committed": 986043816.0,
+          "independent": 986043816.0,
+          "abs_diff": 0.0
+        },
+        "X_away": {
+          "committed": 223209.0,
+          "independent": 223209.0,
+          "abs_diff": 0.0
+        },
+        "K": {
+          "committed": 9401596784.0,
+          "independent": 9401596784.0,
+          "abs_diff": 0.0
+        },
+        "U": {
+          "committed": 275367760724.0,
+          "independent": 275367760724.0,
+          "abs_diff": 0.0
+        }
+      }
+    }
+  ]
+}
