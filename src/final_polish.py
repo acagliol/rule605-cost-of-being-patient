@@ -110,7 +110,7 @@ def three_venue_disposition_plot(summary: pd.DataFrame) -> None:
         pooled["uncoded_share"],
         w,
         bottom=pooled["exec"] + pooled["cancel"],
-        label="Uncoded at close",
+        label="Unresolved at regular-hours cutoff",
         color="#d7191c",
     )
     ax.set_xticks(x)

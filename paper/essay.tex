@@ -32,10 +32,10 @@ Execution Quality and Non-Execution Risk\\ under the Revised SEC Rule 605}}
 
 \begin{abstract}
 \noindent
-Revised SEC Rule~605 covers a non-marketable limit order (NMLO) only after it becomes executable against the national best bid or offer (NBBO); pre-executable cancellations never enter the report. Using detailed August--September 2026 files for IEX, NYSE, and NYSE Arca, this paper's primary contribution is measurement: the amended disclosures observe only a selected passive population, and same-day dispositions of that population differ sharply across venues. A field-level reconciliation \(U=C-X_{\mathrm{receiving}}-X_{\mathrm{away}}-K\) shows that IEX leaves 95.2\% (August) and 96.4\% (September) of executable NMLO covered shares neither executed nor cancelled by the regular-session close, while NYSE and Arca cancel nearly all of them. Second, under a maintained same-day share-weighted cohort assumption, \(p=qf\) and \(p\in[0,f]\); this is not a lifetime investor-order fill probability. Mapping that restriction into an expected-cost comparison requires stated cost proxies. Under those calibrations, the IEX recorded fill (0.34\%) is a \emph{scenario-robust rejection} of patience versus an uncertain marketable immediate-or-cancel (IOC) attempt once the missing-trade cost exceeds about 15.6~basis points (full-spread proxies); NYSE's uncertain-IOC ranking flips when the passive proxy is lowered.
+How comparable are passive-order dispositions across venues under the revised SEC Rule~605, and what can the disclosures identify about an investor's choice between immediate and patient execution? Using August--September 2026 detailed reports for IEX, NYSE, and NYSE Arca, I document a large cross-venue difference in the share of executable non-marketable limit-order (NMLO) covered shares that remain unresolved at the regular-hours reporting cutoff: about 95--96\% at IEX versus under 0.1\% at NYSE and Arca. The gap survives matching on stock, month, and order-size category (median paired IEX--NYSE difference \(\approx 0.99\); IEX higher in 99.8\% of matched cells) and is not concentrated in a few symbols. Rule~605 is designed to measure venue handling after an order becomes executable; investors evaluating submission-time strategies need a different object. Under a maintained cohort assumption, the files constrain but cannot fully determine that trade-off. Conditional cost calibrations illustrate the implication; they are secondary to the comparability finding.
 \end{abstract}
 
-\noindent\textbf{Keywords:} Rule 605; limit orders; execution probability; effective spread; realized spread; partial identification.
+\noindent\textbf{Keywords:} Rule 605; execution quality; cross-venue comparability; limit orders; partial identification.
 
 \section{Introduction}
 
@@ -43,7 +43,7 @@ A trader who can lift the offer or join the bid chooses between a price availabl
 
 The March 2024 amendments (Release~34-99679), with compliance from 1~August 2026, separate order types and add realized spreads after a fill. Coverage of an NMLO nevertheless begins only once the order is \emph{executable} (Rule~600); a cancellation before that timestamp is omitted (Staff FAQ~27). Among covered resting orders, a share may also reach the close neither executed nor cancelled (FAQ~30). Executed shares over covered shares are therefore a same-day disposition, not the probability that a submitted passive order trades from submission.
 
-The research question is whether these disclosures capture the trade-off among transaction costs, post-trade price movement, and non-execution risk across stocks of different liquidity. The paper organizes around two unequal contributions. The stronger claim is descriptive and regulatory: after coverage begins, venues differ dramatically in how they code the close, and the executable-only population already truncates the submission-time trade-off. The weaker claim is illustrative: given stated cost proxies, where does the recorded fill sit relative to dual-benchmark break-evens? Order type is endogenous. Missing-trade costs \(C_n\) are not estimated (no 2026 trade-and-quote access on the WRDS account used here).
+The research question is how comparable passive-order outcomes are across venues under the amended disclosures, and what those disclosures can identify about an investor's market-versus-passive choice. The SEC designed NMLO statistics to focus on handling after quote-touch, limiting the role of market moves outside a venue's control. An investor choosing between lifting the offer and resting a limit order cares about outcomes from submission through completion or abandonment. Those are different estimands. The paper's primary evidence is that published same-day dispositions of executable NMLOs differ radically across IEX, NYSE, and Arca even after matching securities and order-size categories. A secondary, assumption-dependent illustration shows how far recorded fills sit from dual-benchmark break-evens. Order type is endogenous. Missing-trade costs \(C_n\) are not estimated (no 2026 trade-and-quote access on the WRDS account used here).
 
 \section{Related literature}
 \label{sec:lit}
@@ -67,7 +67,9 @@ Puri, Sun, and Ye (2026), \emph{Best Execution Puzzles}, argue that conventional
 \section{Regulatory design}
 \label{sec:reg}
 
-The Commission adopted the amendments on 6~March 2024 (Release~34-99679). Release~34-104147 moved compliance to 1~August 2026. Release~34-103939 specifies the 55-field detailed file. Rule~600(b) defines executability as quote-touch after the primary open, not marketability; that definition is what truncates coverage relative to submission. FAQ~27 states that a cancellation before the order becomes executable is outside the report. FAQ~30 stops the disposition at the close of regular hours on the day the order is in scope. FAQs~29--31 address modifications, replacements, and good-till-cancelled recounts on later days, so a persistent order can generate multiple reportable order-day observations. The uncoded remainder is therefore an alternative scenario about life after the close, not a verified lifetime fill bound. The FAQs are staff views; they are the instructions the published files follow.
+The Commission adopted the amendments on 6~March 2024 (Release~34-99679). Release~34-104147 moved compliance to 1~August 2026. Release~34-103939 specifies the 55-field detailed file. Rule~600(b) defines executability as quote-touch after the primary open, not marketability; that definition truncates coverage relative to submission by design, so that venue comparisons emphasize handling after the order touches the NBBO. FAQ~27 states that a cancellation before executability is outside the report. FAQ~30 stops the disposition at the close of regular hours on the day the order is in scope; shares may remain outstanding at that cutoff without implying a reporting error. FAQs~29--31 address modifications, replacements, and recounts on later days, so a persistent order can generate multiple reportable order-day observations. Outstanding shares at the regular-hours cutoff are therefore an alternative scenario about life after the close, not a verified lifetime fill bound. The FAQs are staff views; they are the instructions the published files follow.
+
+Two estimands should not be conflated. Venue-level disclosure asks how a market center handles an order once it is executable. The investor's strategy choice asks what happens from original submission until completion or abandonment, including waiting before executability. Rule~605 is informative for the first; Anand et al.\ (2026) show how much richer audit-trail data are required for the second.
 
 \section{Data}
 \label{sec:data}
@@ -87,7 +89,7 @@ using Exhibit~A names \texttt{CvrdOrderQty}, \texttt{CvrdOrderExctdQty}, \texttt
 \small
 \begin{tabular}{llrrrrr}
 \toprule
-Venue & Month & Raw rows & Symbols & NMLO covered & NMLO uncoded & Uncoded share \\
+Venue & Month & Raw rows & Symbols & NMLO covered & Unresolved & Unresolved share \\
 \midrule
 IEX & 2026-08 & 396,789 & 12,234 & \(2.81\times10^{11}\) & \(2.68\times10^{11}\) & 0.952 \\
 IEX & 2026-09 & 430,258 & 13,310 & \(2.86\times10^{11}\) & \(2.75\times10^{11}\) & 0.964 \\
@@ -148,7 +150,7 @@ Translating \(p\) into expected cost further requires calibration proxies and a 
 E[C_P]\in\bigl[f C_f+(1-f)C_n,\; C_n\bigr].
 \label{eq:costset}
 \end{equation}
-The lower endpoint uses the most favorable feasible same-day fill \(p=f\) (i.e.\ \(q=1\)). The upper endpoint is non-execution (\(p=0\)), which remains admissible. Adding the uncoded remainder to \(f\) is a separate multi-day scenario, not a tightening of \eqref{eq:pset}.
+The lower endpoint uses the most favorable feasible same-day fill \(p=f\) (i.e.\ \(q=1\)). The upper endpoint is non-execution (\(p=0\)), which remains admissible. Adding the unresolved remainder to \(f\) is a separate multi-day scenario, not a tightening of \eqref{eq:pset}.
 
 Against a completed take costing \(C_m\), define \(p^{*}_{\mathrm{cert}}=(C_n-C_m)/(C_n-C_f)\) when \(C_f<C_m<C_n\). Against an uncertain IOC that fills with probability \(f_m\) and otherwise pays \(C_n\), \(p^{*}_{\mathrm{unc}}=f_m\, p^{*}_{\mathrm{cert}}\). Classifications under a fixed \(f\) reading:
 \begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
@@ -160,26 +162,30 @@ Against a completed take costing \(C_m\), define \(p^{*}_{\mathrm{cert}}=(C_n-C_
 \section{Results}
 \label{sec:results}
 
-\subsection{Cross-venue dispositions}
+\subsection{Cross-venue dispositions at the reporting cutoff}
 
-Figure~\ref{fig:three} and Table~\ref{tab:venues} show the paper's central descriptive fact. IEX leaves most executable NMLO covered shares uncoded at the close in \emph{both} months (95.2\% in August, 96.4\% in September; about \(2.68\times10^{11}\) and \(2.75\times10^{11}\) shares). NYSE and Arca cancel nearly all of them the same day. Marketable IOC fills are low on all three venues (about 5--8\%). The capped regular-way print benchmark while the order was executable is 0.871 of covered NMLO shares at IEX, versus 0.063 at NYSE and 0.038 at Arca. That benchmark does not establish queue priority or that any particular order would have filled elsewhere; it only shows that, in aggregate, prices that could have filled IEX's covered size printed while those orders were executable.
+Figure~\ref{fig:three} and Table~\ref{tab:venues} show the paper's central descriptive fact. Define the unresolved share
+\[
+u=\frac{C-X_{\mathrm{receiving}}-X_{\mathrm{away}}-K}{C}.
+\]
+IEX reports \(u\approx 0.952\) in August and \(0.964\) in September for round-lot executable NMLOs (about \(2.68\times10^{11}\) and \(2.75\times10^{11}\) shares). NYSE and Arca cancel nearly all covered NMLO shares the same day (\(u<0.001\)). Marketable IOC fills are low on all three venues (about 5--8\%). The capped regular-way relative-fill benchmark (FAQ~42) while the order was executable is 0.871 of covered NMLO shares at IEX, versus 0.063 at NYSE and 0.038 at Arca. That benchmark does not establish queue priority or that any particular order would have filled elsewhere.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.78\textwidth]{three_venue_nmlo_disposition.png}
-\caption{Executable NMLO disposition of covered shares, three venues, August--September 2026 pooled.}
+\caption{Executable NMLO disposition of covered shares, three venues, August--September 2026 pooled. ``Unresolved'' means neither executed nor cancelled by the regular-hours reporting cutoff.}
 \label{fig:three}
 \end{figure}
 \FloatBarrier
 
 \begin{table}[ht]
 \centering
-\caption{Round lots, August--September 2026, pooled.}
+\caption{Round lots, August--September 2026, pooled. Unresolved~=~ outstanding at regular-hours cutoff.}
 \label{tab:venues}
 \small
 \begin{tabular}{llrrrr}
 \toprule
-Venue & Order & Executed & Cancelled & Uncoded & Spread (bps) \\
+Venue & Order & Executed & Cancelled & Unresolved & Spread (bps) \\
 \midrule
 IEX & Marketable IOC & 0.079 & 0.921 & 0.000 & 15.1 eff. \\
 NYSE & Marketable IOC & 0.054 & 0.946 & 0.000 & 11.9 eff. \\
@@ -192,11 +198,36 @@ Arca & Executable NMLO & 0.016 & 0.984 & 0.000 & 16.7 realized \\
 \end{table}
 \FloatBarrier
 
-IEX Rule~11.190(c) supports IOC, FOK, DAY, GTX, SYS, and GTT: DAY expires at the end of the regular session (4:00~p.m.~ET), while GTX, SYS, and GTT may remain eligible through the post-market session (to 5:00~p.m.~ET). FAQ~30 stops Rule~605 dispositions at the close of regular hours, so orders still live after that boundary can contribute covered shares without a same-day execution or cancellation code. This is a plausible \emph{partial} channel for IEX's \(U\); the monthly file does not reveal which TIF instructions dominate. Importantly, a July~2026 IEX filing to allow selected pegged and D-Limit orders in pre-/post-market sessions was not yet implemented in August--September 2026 (implementation alerts were later postponed into 2027). The session-boundary argument therefore rests on general TIF availability for non-pegged limit orders, not on that pegged-order amendment. NYSE and Arca also operate post-4:00~p.m.\ sessions yet cancel nearly all executable NMLO covered shares the same day, so extended hours alone cannot explain the gap. Order composition and reporting conventions remain admissible. The reconciliation in Table~\ref{tab:recon} uses both execution fields; it does not independently validate venue coding.
+\subsection{Matched-stock comparisons}
 
-\subsection{Dual-benchmark break-evens and critical \(C_n\)}
+A composition objection is that IEX may simply receive different securities or size buckets. Table~\ref{tab:match} pairs IEX with NYSE (and separately Arca) on the same symbol and month, and then also on OrderSize. The median paired difference in \(u\) is about 0.99; IEX's unresolved share is higher in 99.8\% of matched symbol-months versus NYSE (99.8\% versus Arca). Volume-weighted differences are about 0.96 (IEX--NYSE) and 0.94 (IEX--Arca), with stock-clustered bootstrap 95\% intervals that exclude zero. Matching on size category, excluding symbol-months with sub-dollar IEX execution midpoints, and dropping the ten largest IEX unresolved contributors leave the gap essentially unchanged. The top ten symbol-months account for only 4.1\% of IEX's unresolved mass; the top 100 for 17.9\%. Within IEX, symbol-months with higher \(u\) also tend to report higher relative-fill benchmarks (correlation \(0.34\)), so unresolved interest often coincides with high volumes of potentially price-compatible prints---still without identifying queue priority.
 
-Rather than treat \(C_n=20\) as primitive, invert the uncertain-IOC comparison. With recorded fills \(f\) and \(f_m\), patience loses to an uncertain IOC whenever \(C_n\) exceeds
+These comparisons do \emph{not} prove that reporting conventions cause the gap: unobserved customer instructions and order behavior can still differ across venues for the same ticker. They do establish that the disparity is not an artifact of pooling dissimilar stocks or a handful of residual-heavy names.
+
+\begin{table}[ht]
+\centering
+\caption{Matched unresolved-share gap \(\Delta u=u_{\mathrm{IEX}}-u_{\mathrm{peer}}\). Bootstrap CI is stock-clustered for the volume-weighted mean.}
+\label{tab:match}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Match & \(N\) pairs & Median \(\Delta u\) & VW \(\Delta u\) & Frac.\ IEX higher & 95\% CI (VW) \\
+\midrule
+Stock--month, NYSE & 22,149 & 0.994 & 0.960 & 0.998 & $[0.949,0.968]$ \\
+Stock--month, Arca & 24,846 & 0.995 & 0.939 & 0.998 & $[0.923,0.953]$ \\
++ OrderSize, NYSE & 71,101 & 0.994 & 0.953 & 0.989 & $[0.943,0.961]$ \\
+Excl.\ sub-dollar mid, NYSE & 21,188 & 0.994 & 0.959 & 0.998 & $[0.948,0.968]$ \\
+Drop top-10 IEX \(U\), NYSE & 22,139 & 0.994 & 0.959 & 0.998 & $[0.949,0.968]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+IEX Rule~11.190(c) supports IOC, FOK, DAY, GTX, SYS, and GTT: DAY expires at the end of the regular session (4:00~p.m.~ET), while GTX, SYS, and GTT may remain eligible through the post-market session (to 5:00~p.m.~ET). FAQ~30 stops dispositions at the regular-hours close, so outstanding interest after that boundary can raise \(u\) without implying a filing error. A July~2026 IEX filing to allow selected pegged and D-Limit orders in extended hours was not yet implemented in the sample months. NYSE and Arca also operate post-4:00~p.m.\ sessions yet report near-complete same-day cancellation, so extended hours alone cannot explain the matched gap. Order composition and reporting conventions remain admissible.
+
+\subsection{Economic implications: dual-benchmark illustration}
+
+The matched disposition gap limits cross-venue interpretation of recorded fills. Conditional on stated cost proxies, those fills can still be placed relative to marketable benchmarks. Rather than treat \(C_n=20\) as primitive, invert the uncertain-IOC comparison. With recorded fills \(f\) and \(f_m\), patience loses to an uncertain IOC whenever \(C_n\) exceeds
 \begin{equation}
 C_n^{\mathrm{crit}}=\frac{f_m C_m-f C_f}{f_m-f},
 \label{eq:cncrit}
@@ -266,7 +297,7 @@ NYSE & Half effective, \(C_f=0\) & 5.95 & 0.00 & 0.038 & yes \\
 \end{table}
 \FloatBarrier
 
-Table~\ref{tab:cfsens} varies the passive-cost proxy at full \(C_m\), including sign-flipped scenarios (\(C_f=-RS/2\), \(C_f=-RS\)) that reverse the reported-order RS for sensitivity only. The primary reading keeps positive RS as a customer-side cost. None of these transforms identifies submission-time implementation shortfall. On NYSE, \(C_f=0\) and the negative calibrations flip the uncertain-IOC comparison. IEX remains a scenario-robust rejection under every listed scenario. At \(C_n=20\), Arca still has \(C_m>20\), so no interior dual-benchmark label is applied. Figure~\ref{fig:region} separates the same-day identified region (panel~A, recorded executed-share fraction \(f\)) from a hypothetical later-fill scenario that adds the uncoded remainder to \(f\) (panel~B). Rejection in a cell concerns whether that cell's \(qf\) (or scenario fill) clears \(p^{*}\).
+Table~\ref{tab:cfsens} varies the passive-cost proxy at full \(C_m\), including sign-flipped scenarios (\(C_f=-RS/2\), \(C_f=-RS\)) that reverse the reported-order RS for sensitivity only. The primary reading keeps positive RS as a customer-side cost. None of these transforms identifies submission-time implementation shortfall. On NYSE, \(C_f=0\) and the negative calibrations flip the uncertain-IOC comparison. IEX remains a scenario-robust rejection under every listed scenario. At \(C_n=20\), Arca still has \(C_m>20\), so no interior dual-benchmark label is applied. Figure~\ref{fig:region} separates the same-day identified region (panel~A, recorded executed-share fraction \(f\)) from a hypothetical later-fill scenario that adds the unresolved remainder to \(f\) (panel~B). Rejection in a cell concerns whether that cell's \(qf\) (or scenario fill) clears \(p^{*}\).
 
 \begin{table}[ht]
 \centering
@@ -293,7 +324,7 @@ NYSE & \(C_f=-RS\) & $-5.25$ & 0.321 & 0.017 & no \\
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{nmlo_decision_region.png}
-\caption{IEX completed-take region. Panel~A uses the same-day recorded fill \(f\). Panel~B is a hypothetical scenario that treats recorded executions plus the uncoded remainder as the fill base; it is not a tightening of \(p\in[0,f]\). In each panel, robust rejection means \(qf<p^{*}\) even at \(q=1\); ambiguity means the ranking depends on \(q\); preferred means that cell's \(qf\) already beats a completed take.}
+\caption{IEX completed-take region. Panel~A uses the same-day recorded fill \(f\). Panel~B is a hypothetical scenario that treats recorded executions plus the unresolved remainder as the fill base; it is not a tightening of \(p\in[0,f]\). In each panel, robust rejection means \(qf<p^{*}\) even at \(q=1\); ambiguity means the ranking depends on \(q\); preferred means that cell's \(qf\) already beats a completed take.}
 \label{fig:region}
 \end{figure}
 \FloatBarrier
@@ -373,16 +404,16 @@ Exclude sub-dollar midpoints & $-0.771$ & 0.091 & $-8.44$ & 21,271 \\
 \section{What the disclosures identify}
 \label{sec:identify}
 
-After coverage begins, Rule~605 reports the effective spread on a marketable IOC fill; the realized-spread path on a passive fill; and, when the venue codes the close, a same-day executed-share fraction of covered size. Under the maintained same-day cohort-accounting assumption, that reported fraction implies the restriction \(p\in[0,f]\) in \eqref{eq:pset}. Rule~605 alone does not identify a submission-cohort execution probability, and it does not identify a lifetime fill probability for an original investor order. Conditional on the maintained cost assumptions and calibration proxies, the cohort restriction maps into the expected-cost interval \eqref{eq:costset}. The files do not identify \(q\), submission-time \(C\) in \eqref{eq:theory}, or whether IEX's uncoded shares later fill, cancel, or are recounted.
+After coverage begins, Rule~605 reports the effective spread on a marketable IOC fill; the realized-spread path on a passive fill; and, when the venue codes the close, a same-day executed-share fraction of covered size. Under the maintained same-day cohort-accounting assumption, that reported fraction implies the restriction \(p\in[0,f]\) in \eqref{eq:pset}. Rule~605 alone does not identify a submission-cohort execution probability, and it does not identify a lifetime fill probability for an original investor order. Conditional on the maintained cost assumptions and calibration proxies, the cohort restriction maps into the expected-cost interval \eqref{eq:costset}. The files do not identify \(q\), submission-time \(C\) in \eqref{eq:theory}, or whether IEX's unresolved shares later fill, cancel, or are recounted.
 
 For venue comparison, the coding gap matters. Identical economic outcomes could appear as cancellations on NYSE/Arca and as blanks on IEX. The reproducible fact is a large cross-venue difference in reported same-day dispositions that limits interpretation of fills across exchanges; the monthly aggregates do not identify which design feature produces that difference. A mandated field for same-day unresolved shares, or a cross-day link under FAQ~31, would harden comparisons without restoring never-executable orders.
 
 \section{Conclusion}
 \label{sec:conclude}
 
-The amended disclosures' strongest message is measurement. Rule~605 observes only executable covered shares, and a field-level reconciliation that subtracts both receiving-venue and away executions still leaves 95--96\% of IEX's executable NMLO covered shares uncoded at the regular-hours close, against near-complete same-day cancellation at NYSE and Arca. That gap is the paper's most robust descriptive finding; session TIF rules offer a partial institutional channel that the monthly file cannot verify at the instruction level.
+The amended disclosures' strongest message is cross-venue comparability. A field-level reconciliation that subtracts both receiving-venue and away executions still leaves 95--96\% of IEX's executable NMLO covered shares unresolved at the regular-hours cutoff, against near-complete same-day cancellation at NYSE and Arca. That gap survives stock--month and order-size matching and is not driven by a few residual-heavy symbols. Session TIF rules offer a partial institutional channel that the monthly file cannot verify at the instruction level; the matched evidence rules out a simple story that IEX and NYSE merely trade different tickers.
 
-The market-versus-passive ranking is secondary and assumption-dependent. Under the maintained same-day cohort-accounting assumption, the reported executed-share fraction implies \(p\in[0,f]\); Rule~605 alone does not identify a submission-cohort execution probability. Cost intervals further require proxies. Under those proxies, IEX's recorded fill is a scenario-robust rejection of patience versus an uncertain IOC once \(C_n\) exceeds about 15.6~bp (full spreads), and that ranking survives half-spread and sign-adjusted \(C_f\) readings---an illustration of the measurement limits, not advice that investors should generally avoid resting orders. NYSE's uncertain-IOC ranking flips when \(C_f\) is lowered. Liquidity and CRSP sorts reject the recorded fill wherever the cost ordering holds; the equal-weighted Q5 fill premium vanishes on the common midpoint sample. The claim is about what the rule records on that day, not about multi-day strategies or national-market causality.
+Rule~605 is designed to measure venue handling after executability. Investors evaluating submission-time strategies need richer lifecycle information (as in Anand et al.\ 2026). Under a maintained same-day cohort assumption, the reported executed-share fraction implies \(p\in[0,f]\) but does not identify a submission-cohort fill probability. Conditional cost calibrations illustrate how recorded fills sit relative to uncertain IOC benchmarks; they are secondary and are not advice against resting orders. A mandated field for same-day unresolved shares, or a cross-day link under FAQ~31, would harden venue comparisons without restoring never-executable orders.
 
 \begin{thebibliography}{99}
 
@@ -556,6 +587,6 @@ python -m src.v5_polish
 python -m pytest tests/test_execution_model.py -q
 \end{verbatim}
 
-Key outputs: \texttt{results/tables/field\_reconciliation\_nmlo.csv}, \texttt{critical\_cn\_thresholds.csv}, \texttt{nmlo\_fill\_fraclogit\_robustness.csv}, \texttt{crsp\_match\_covered\_volume.csv}. WRDS credentials and extracts are gitignored.
+Key outputs: \texttt{results/tables/field\_reconciliation\_nmlo.csv}, \texttt{matched\_unresolved\_gap.csv}, \texttt{critical\_cn\_thresholds.csv}, \texttt{nmlo\_fill\_fraclogit\_robustness.csv}. WRDS credentials and extracts are gitignored. Add \texttt{python -m src.matched\_venue\_gap} after the venue files are local.
 
 \end{document}
