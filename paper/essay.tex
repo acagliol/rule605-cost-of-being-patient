@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{placeins}
+
+\onehalfspacing
+\graphicspath{{../results/figures/}}
+\setlength{\parskip}{0em}
+\setlength{\parindent}{1.2em}
+
+\title{\textbf{The Cost of Being Patient:\\[0.25em]
+Execution Quality and Non-Execution Risk\\ under the Revised SEC Rule 605}}
+\author{Alejo Cagliolo\\[0.2em]
+{\normalsize Purdue University; Exchange student, Bocconi University}\\[0.55em]
+{\normalsize Individual research essay}\\
+{\normalsize\textit{21048 Market Structure and Information-Based Models}}\\
+{\normalsize Professor Barbara Rindi}\\
+{\normalsize Academic year 2026--2027}}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\pagestyle{myheadings}
+\markboth{The Cost of Being Patient}{Cagliolo, 21048}
+
+\begin{abstract}
+\noindent
+Revised SEC Rule 605 covers a non-marketable limit order only after the order becomes executable; cancellations before that moment never enter the report. This paper asks whether the resulting disclosures are sufficient to price the trade-off between demanding liquidity immediately and resting a passive order. Using the first revised detailed files for IEX, NYSE, and NYSE Arca in August--September 2026, I map effective spreads, realized spreads, and same-day dispositions into a break-even execution probability under a stated cost of missing the trade. On NYSE, 2.7\% of executable non-marketable covered shares execute and virtually none remain uncoded: once the missing-trade cost exceeds about 12 basis points, patience loses even if every submitted share becomes executable. On IEX the recorded fill is 0.3\%, while 96\% of covered shares are left neither executed nor cancelled at the close (Staff FAQ~30). Arca resembles NYSE on disposition completeness (1.6\% fill; residual near zero). The recorded-fill rejection survives liquidity ranks, notional size, lagged CRSP sorts, and every realized-spread horizon the rule reports. The contribution is measurement and partial identification under the amended population---not the discovery that limit orders may fail to trade, and not a causal estimate of order-type choice.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Rule 605; limit orders; execution probability; effective spread; realized spread; partial identification.
+
+\section{Introduction}
+
+A trader who can lift the offer or join the bid chooses between a price available now and a better price that arrives only if a resting order executes. In the limit-order-book framework of Foucault, Kadan, and Kandel (2001),\footnote{Citations follow the 31 October 2001 working paper. The course list refers to the 2005 \emph{Review of Financial Studies} article.} market orders purchase immediacy at the prevailing quote, while limit orders seek price improvement at the cost of delay and non-execution. For a small trade the cost of immediacy is the inside spread; the patient trader bears an opportunity cost of waiting. Classical models typically complete the trade, so non-execution enters as the cost of staying out. Regulatory execution-quality reports, by contrast, record orders that were sent---including orders that do not trade---and are therefore a natural object for that opportunity-cost reading.
+
+The March 2024 amendments to SEC Rule 605 (Release~34-99679), with compliance from 1~August 2026, refine venue disclosures along exactly these margins: they separate order types and add realized spreads at several horizons after a fill. Coverage of a non-marketable limit order nevertheless begins only once the order is \emph{executable} (Rule~600): a cancellation before that timestamp is omitted (Staff FAQ~27). Among covered resting orders, a share may also reach the close neither executed nor cancelled (FAQ~30). Executed shares over covered shares are therefore a same-day disposition statistic, not the probability that a submitted passive order trades from the moment of submission.
+
+The research question is whether these disclosures capture the trade-off among transaction costs, post-trade price movement, and non-execution risk across stocks of different liquidity. The files separate the three objects only in part. The effective spread measures the cost of a completed take. The realized spread measures the subsequent midpoint path of a completed passive fill; it is not a pure adverse-selection component. Same-day non-execution appears when the venue codes a cancellation. An uncoded remainder at the close is not itself a recorded later fill. I answer with a break-even probability: the share of submitted size that must execute before the passive attempt has lower expected cost than a completed take, under a stated cost of missing the trade.
+
+The paper makes three contributions. First, it provides the first systematic measurement of same-day dispositions and share-weighted spreads in the amended 55-field detailed reports for IEX, NYSE, and Arca. Second, it maps those objects into a partial-identification region for the market-versus-passive decision, distinguishing the recorded fill from assumptions about life after the close and from the structurally unobserved share of orders that never become executable. Third, it shows that the low fill rates are not an artifact of orders that never reached the quote: the population is already the executable subset, and on IEX a capped regular-way print benchmark covers 87\% of those shares while the venue fills 0.3\%.
+
+Two limits apply throughout. Order type is chosen, so gaps between categories describe the flow that arrived, not the effect of assigning an order to one type. A Rule~605 spread is a share-weighted statistic on covered executions at one venue; it is not parent-order implementation shortfall. The logic that a rare fill loses when missing the trade is costly is textbook. What is not textbook is the location of the new-file fill relative to the break-even, inside a population the rule already selected for having touched the national best bid or offer.
+
+Section~\ref{sec:lit} places the question in the literature and the course measurement toolkit. Section~\ref{sec:reg} summarizes the regulatory design. Section~\ref{sec:data} describes the sample. Section~\ref{sec:model} states the decision rule. Section~\ref{sec:results} reports results. Section~\ref{sec:identify} discusses what the disclosures identify. Section~\ref{sec:conclude} concludes. An appendix derives the break-even algebra.
+
+\section{Related literature and measurement}
+\label{sec:lit}
+
+Glosten and Milgrom (1985) derive the bid--ask spread as compensation for trading with better-informed counterparties.\footnote{Cited as presented in course Set~6.} Realized spreads trace post-trade midpoint movement; adverse selection is one reason that midpoint may move against the liquidity supplier, alongside inventory, fees, and the measurement horizon. I do not treat a Rule~605 realized spread as a pure adverse-selection component.
+
+Standard empirics distinguish duration-weighted quoted spreads from share-weighted effective and realized spreads.\footnote{Course Set~5. The lecture layout places the sum on the weights alone; calculations use the weighted average \(\sum w_t\cdot\mathrm{spread}_t/W\).} Rule~605 is close to those definitions but is a different object: quoted spreads are share-weighted at receipt (marketable) or first executability (midpoint-or-better), and both effective and quoted spreads are empty by rule for ordinary executable non-marketable limits. Realized spreads are reported at 50~ms, 1~s, 15~s, 1~min, and 5~min. I take the one-minute horizon as the baseline passive cost \(C_f\) and show that the qualitative conclusion is unchanged across horizons.
+
+Parlour (1998) studies endogenous market-versus-limit choice: execution probabilities are equilibrium objects, and order type cannot be treated as randomly assigned.\footnote{Cited from the published abstract, \emph{RFS} 11(4), 789--816; no theorem is taken from the article body.} Goettler, Parlour, and Rajan (2003, 2005) show that, conditional on a trade, the midpoint is a poor proxy for consensus value, so the effective spread is not in general the true cost of a market order.\footnote{Proposition~1 is cited from the 20 May 2003 draft; the midpoint result is cited from the opening of the \emph{Journal of Finance} (2005) version.} Ricc\'o, Rindi, and Seppi (2024) emphasize that make/take fees and the tick shift the relative cost of market and limit orders; a disclosure that begins at executability reports only part of that relative cost.
+
+Prior Rule~605 empirics (e.g., Boehmer on multi-dimensional execution quality under the original rule; Puri, Sun, and Ye on legacy reports) already establish that execution quality has several dimensions and that non-execution matters. Those studies are not cited as if fully read here. The remaining question---and the one this paper addresses---is what the \emph{amended} population identifies once coverage starts at the executable timestamp.
+
+\section{Regulatory design}
+\label{sec:reg}
+
+The Commission adopted the amendments on 6~March 2024 (Release~34-99679; 89~FR~26428, 15~April 2024), effective 14~June 2024. Release~34-104147 moved compliance from 14~December 2025 to 1~August 2026. Venues collect amended statistics from that date and publish within one month after month-end. Release~34-103939 specifies the 55-field detailed file.
+
+Rule~600 defines executability for a non-marketable buy (not a stop) as a limit at or above the national best bid after the primary open with a firm uncrossed quote; symmetrically for sells. Executable means quote-touch, not marketability. FAQ~27 states that categorization occurs at executability and that pre-executable cancellations are omitted. FAQ~24 quotes the adopting release: coverage starts there so that statistics measure the reporting entity's handling once the order touches the NBBO, not quote moves outside its control. That design is the unobserved share \(q\) of submitted size that becomes executable. The report starts at \(q=1\) by construction.
+
+FAQ~30 restricts the monthly disposition to regular hours on the day the order is in scope; each day begins clean. Shares still unexecuted and uncancelled at that close are counted as received but receive neither an execution nor a cancellation code. FAQ~31 treats a good-till-cancelled order as a new order on later days when it is again executable, so adding today's uncoded remainder to today's executions can double-count a later fill. FAQ~26 describes an inactive-name exemption. Release~34-105136 grants limited broker-dealer and special-situation exemptions; it does not restore never-executable limits to the exchange files. The FAQs are staff views, not a Commission rule; they are the instructions the published files follow.
+
+\section{Data}
+\label{sec:data}
+
+The sample is round lots in the detailed monthly files for August and September 2026. Summary reports lack symbols and cannot support liquidity comparisons. IEX August contains 396,821 rows and 12,235 symbols; September contains 430,282 rows and 13,311 symbols. Both use the 55-field header. Blank-symbol rows are dropped. July is the legacy 26-field layout and is not pooled. The URL labeled October 2026 still returns a legacy March file and is excluded (re-checked 29~November 2026). Cboe EDGA revised reports for August--October remain unavailable.
+
+NYSE and NYSE Arca post the same layout. NYSE's August file was restated after NBBO quotes wider than \$1 plus 5\% of the midpoint had been omitted; I use the restated posting. Legacy short-sale inclusion errors through July are a further reason to exclude pre-amendment months. Arca enters as a third venue with the same order-type codes.
+
+No 2026 TAQ or Intraday Indicators series is available on the Bocconi WRDS account used here; CRSP daily data end on 31~December 2025. Liquidity ranks are formed inside Rule~605 as share-weighted percentage quoted spreads on executed marketable orders, cut into quintiles (1~=~ tightest). September outcomes sorted on the August quintile provide a predetermined liquidity rank. A robustness merge uses December~2025 CRSP market capitalization and closing spreads by ticker (75\% of IEX symbols match).
+
+The immediacy benchmark is the marketable immediate-or-cancel (IOC) category. Pure round-lot market orders are too few at IEX (1,366) to serve as the benchmark. Marketable IOC rows close inside the day, so executed/covered is a completed conditional fill (0.079 share-weighted at IEX).
+
+\section{Empirical framework}
+\label{sec:model}
+
+Let \(C_m\) be the cost of a completed immediate execution, \(C_f\) the cost of a completed passive execution, and \(C_n\) the cost of not trading, with \(C_f < C_m < C_n\). Empirically, \(C_m\) is the share-weighted percentage effective spread on marketable IOC executions and \(C_f\) is the share-weighted one-minute percentage realized spread on executable non-marketable executions, both in basis points. \(C_n\) is stated; it is not estimated from the file. The two spreads share the Rule~605 sign but not the same midpoint: \(C_m\) uses the midpoint on the take; \(C_f\) uses the midpoint one minute after the passive fill.
+
+A passive attempt that executes a fraction \(p\) of submitted size has expected cost
+\begin{equation}
+E[C_p] = p\, C_f + (1-p)\, C_n.
+\label{eq:ec}
+\end{equation}
+Equating to \(C_m\) yields
+\begin{equation}
+p^{*} = \frac{C_n - C_m}{C_n - C_f}.
+\label{eq:pstar}
+\end{equation}
+Patience is cheaper when \(p > p^{*}\). Write \(p = qf\) with \(q\le 1\) the unobserved executability share and \(f\) the fill among covered shares. If \(p^{*}/f > 1\), patience loses even at \(q=1\). The recorded \(f\) is executed/covered. Adding the uncoded remainder and capping at one is an assumption about life after the close, not a fill the rule records, and can double-count under FAQ~31. If the immediate attempt itself fills only \(f_m\), the required passive probability scales to \(f_m p^{*}\).
+
+Table~\ref{tab:horizon} shows that at \(C_n=20\) the recorded fills (0.0034 at IEX; 0.027 at NYSE) lie below \(p^{*}\) at every reported horizon. Setting \(C_f=0\) at IEX lowers \(p^{*}\) only from 0.342 to 0.243.
+
+\begin{table}[ht]
+\centering
+\caption{Pooled round lots, August--September 2026. \(C_f\) is the share-weighted realized spread on executable non-marketable fills. \(p^{*}(20)\) uses \(C_n=20\) and each venue's marketable-IOC effective spread.}
+\label{tab:horizon}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Horizon & IEX \(C_f\) & IEX \(p^{*}\) & NYSE \(C_f\) & NYSE \(p^{*}\) \\
+\midrule
+50 ms & $-0.4$ & 0.24 & 3.1 & 0.48 \\
+1 s & 1.4 & 0.26 & 3.8 & 0.50 \\
+15 s & 4.8 & 0.32 & 5.0 & 0.54 \\
+1 min & 5.8 & 0.34 & 5.2 & 0.55 \\
+5 min & 5.2 & 0.33 & 5.5 & 0.56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Disposition of covered shares}
+
+Table~\ref{tab:disp} and Figure~\ref{fig:disp} pool IEX round lots. Marketable IOC shares execute 7.9\% and cancel the rest. Executable non-marketable shares execute 0.3\%, cancel 3.9\%, and leave 95.8\% uncoded at the close (FAQ~30). The any-fill rate on those orders is 0.6\%. The uncoded remainder appears in every notional bucket (92--99\%).
+
+\begin{table}[ht]
+\centering
+\caption{IEX round lots, August--September 2026. Share of covered shares.}
+\label{tab:disp}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Order type & Executed & Cancelled & Uncoded \\
+\midrule
+Market & 0.080 & 0.920 & 0.000 \\
+Marketable limit & 0.097 & 0.063 & 0.840 \\
+Marketable IOC & 0.079 & 0.921 & 0.000 \\
+Midpoint-or-better & 0.027 & 0.011 & 0.962 \\
+Midpoint IOC & 0.004 & 0.996 & 0.000 \\
+Executable non-marketable & 0.003 & 0.039 & 0.958 \\
+Non-marketable IOC & 0.0004 & 0.992 & 0.008 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{disposition_round_lots.png}
+\caption{IEX covered round-lot shares executed, cancelled, or left uncoded. For resting orders the third share is the within-day remainder in FAQ~30.}
+\label{fig:disp}
+\end{figure}
+\FloatBarrier
+
+\subsection{Executable population and the print benchmark}
+
+The orders are in the file only because they touched the quote. On IEX, the capped regular-way print benchmark while the order was executable is 0.871 of covered non-marketable shares, against own executions of 0.0034. On NYSE the same benchmark is 0.063 against an own fill of 0.027; on Arca, 0.038 against 0.016. Low fills are therefore not the same fact across venues: IEX leaves most executable size unfilled while the market prints through it; NYSE and Arca cancel almost everything the same day with little residual.
+
+\subsection{Liquidity, venues, and break-evens}
+
+Share-weighted marketable-IOC effective spreads on IEX rise from 3.9 to 91.3 basis points across contemporaneous quoted-spread quintiles (pooled 15.1). One-minute non-marketable realized spreads are positive in quintiles 1--4; quintile~5 flips sign until sub-dollar midpoints are dropped. Sorting September on August quintiles yields monotone positive realized spreads (1.5 to 29.8). Figure~\ref{fig:rs} shows the contemporaneous profile; break-evens use the lagged sort.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{nmlo_realized_spread_profile.png}
+\caption{IEX share-weighted realized spreads on executable non-marketable fills, by contemporaneous liquidity quintile.}
+\label{fig:rs}
+\end{figure}
+\FloatBarrier
+
+At pooled IEX anchors (\(C_m=15.1\), \(C_f=5.8\)) and \(C_n=20\), \(p^{*}=0.342\). The recorded fill is 0.0034, so \(q^{*}>1\). Treating the uncoded remainder as a later fill yields an optimistic ratio of 0.961 and \(q^{*}=0.36\)---an assumption, not a disclosure (Figure~\ref{fig:region}). Table~\ref{tab:iexq} shows \(q^{*}>1\) on the recorded fill in every August liquidity group.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{nmlo_decision_region.png}
+\caption{IEX resting non-marketable orders. Blue: recorded same-day fill has lower expected cost. Red: patience loses even if the uncoded remainder later fills. The middle band is that assumption.}
+\label{fig:region}
+\end{figure}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{IEX, September 2026, sorted on August quoted-spread quintile. Costs in basis points.}
+\label{tab:iexq}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Q & \(C_m\) & \(C_f\) & \(f\) low & \(f\) high & \(p^{*}(50)\) & \(q^{*}(50)\) \\
+\midrule
+1 & 3.9 & 1.5 & 0.004 & 0.990 & 0.95 & 0.96 \\
+2 & 10.7 & 4.8 & 0.004 & 0.962 & 0.87 & 0.90 \\
+3 & 22.3 & 8.5 & 0.003 & 0.973 & 0.67 & 0.68 \\
+4 & 39.0 & 12.9 & 0.002 & 0.904 & 0.30 & 0.33 \\
+5 & 70.4 & 29.8 & 0.003 & 0.997 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+Table~\ref{tab:venues} and Figure~\ref{fig:venues} compare venues. NYSE cancels 97.2\% of executable non-marketable shares and leaves 0.1\% uncoded, so the conditional fill is the observed 2.7\%. With pooled NYSE inputs, \(p^{*}\) exceeds that fill once \(C_n\) exceeds 12.1 basis points. Table~\ref{tab:nyseq} and Figure~\ref{fig:nyse} show the same rejection inside liquidity groups. Arca executes 1.6\% and cancels 98.4\% (\(C_m=21.0\), \(C_f=16.7\)): at \(C_n=20\) there is no interior break-even because the take already exceeds 20; once \(C_n>C_m\), the recorded fill rejects patience.
+
+\begin{table}[ht]
+\centering
+\caption{Round lots, August--September 2026, pooled.}
+\label{tab:venues}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Venue & Order & Executed & Cancelled & Uncoded & Spread (bps) \\
+\midrule
+IEX & Marketable IOC & 0.079 & 0.921 & 0.000 & 15.1 eff. \\
+NYSE & Marketable IOC & 0.054 & 0.946 & 0.000 & 11.9 eff. \\
+Arca & Marketable IOC & 0.064 & 0.936 & 0.000 & 21.0 eff. \\
+IEX & Executable NMLO & 0.003 & 0.039 & 0.958 & 5.8 realized \\
+NYSE & Executable NMLO & 0.027 & 0.972 & 0.001 & 5.2 realized \\
+Arca & Executable NMLO & 0.016 & 0.984 & 0.000 & 16.7 realized \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{iex_nyse_disposition.png}
+\caption{Covered round-lot shares at IEX and NYSE. The large uncoded remainder is IEX-specific.}
+\label{fig:venues}
+\end{figure}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{NYSE, September 2026, sorted on August quoted-spread quintile.}
+\label{tab:nyseq}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Q & \(C_m\) & \(C_f\) & \(f\) & \(p^{*}(20)\) & \(q^{*}(20)\) \\
+\midrule
+1 & 3.3 & 2.4 & 0.017 & 0.94 & 55 \\
+2 & 7.8 & 5.0 & 0.041 & 0.81 & 19 \\
+3 & 16.2 & 9.9 & 0.051 & 0.38 & 7.2 \\
+4 & 30.8 & 15.4 & 0.039 & --- & --- \\
+5 & 65.3 & 18.9 & 0.047 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{nyse_breakeven_by_quintile.png}
+\caption{NYSE break-even probabilities by August liquidity quintile. Missing points: \(C_m\not< C_n\).}
+\label{fig:nyse}
+\end{figure}
+\FloatBarrier
+
+\subsection{Robustness}
+
+Every IEX and NYSE notional bucket with \(C_f<C_m<20\) rejects on the recorded fill (from the \$1,000 bucket upward). Equal-weight symbol averages are dominated by thin names (IEX effective spread \(\approx 78\)~bp) and are not used. Matched to December~2025 CRSP, large-cap and tight closing-spread groups still reject (Table~\ref{tab:crsp}; Figure~\ref{fig:crsp}): e.g., size quintile~5 requires \(p^{*}=0.74\) against a 0.46\% fill.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{breakeven_by_crsp_size.png}
+\caption{IEX round lots matched to CRSP capitalization as of 31~December 2025. Quintile~1~=~ smallest.}
+\label{fig:crsp}
+\end{figure}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{IEX--CRSP merge as of 31~December 2025. Selected groups.}
+\label{tab:crsp}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Group & \(C_m\) & \(C_f\) & \(f\) & \(p^{*}(20)\) & Reject \\
+\midrule
+Size Q1 (small) & 38.5 & 38.0 & 0.003 & --- & yes \\
+Size Q4 & 18.3 & 5.8 & 0.003 & 0.12 & yes \\
+Size Q5 (large) & 6.9 & 2.4 & 0.005 & 0.74 & yes \\
+Close-spread Q1 & 3.8 & 1.7 & 0.004 & 0.89 & yes \\
+Close-spread Q2 & 10.0 & 4.2 & 0.004 & 0.63 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{What the disclosures identify}
+\label{sec:identify}
+
+After an order is covered, the file reports the effective spread on a marketable IOC fill, the realized-spread path on a passive fill, and---when the venue closes the book the same day---the conditional execution rate. Those objects line up with liquidity. They do not price the order from submission. The first gap is \(q\), treated as a design feature in the adopting release (FAQ~24). The second is the uncoded close: NYSE and Arca code almost every covered non-marketable share the same day; IEX leaves most blank. That difference is about the file, not a ranking of trader patience. Because the files are monthly aggregates, there is no submission clock with which to estimate a waiting-cost distribution matched to non-execution events; \(C_n\) remains stated. Order type is endogenous. The window is two months; EDGA is unavailable; October IEX remains misposted.
+
+\section{Conclusion}
+\label{sec:conclude}
+
+The revised Rule~605 disclosures capture the cost of a completed take and the post-execution midpoint path of a completed passive fill. They capture same-day non-execution when a cancellation is coded. They do not record what happens to a share left uncoded at the close, and they are silent on orders that never become executable.
+
+On the fill the rule records, NYSE, Arca, and IEX all reject patience whenever the maintained cost ordering holds. NYSE's threshold is about 12 basis points; IEX's comparison with a completed take begins only above its 15~bp effective spread; Arca's take is already about 21~bp. At a stated missing-trade cost of 20 basis points, break-even probabilities are on the order of one-third (IEX) to one-half (NYSE) of covered shares---far above recorded fills of 0.3\% and 2.7\%. A recorded fill near those break-evens would reverse the conclusion. The same gap appears by liquidity, notional size, lagged CRSP sorts, and horizon. At IEX the market was printing through most of the executable interest that the venue did not fill. The claim is about that same-day recorded order. What happens after the close is not in the data.
+
+\begin{thebibliography}{99}
+
+\bibitem{parlour1998}
+Parlour, C.~A. (1998).
+Price dynamics in limit order markets.
+\emph{Review of Financial Studies}, 11(4), 789--816.
+Cited from the published abstract.
+
+\bibitem{foucault2001}
+Foucault, T., Kadan, O., and Kandel, E. (2001).
+\emph{Limit Order Book as a Market for Liquidity}.
+Working paper, 31 October 2001.
+
+\bibitem{goettler2003}
+Goettler, R.~L., Parlour, C.~A., and Rajan, U. (2003).
+\emph{Equilibrium in a Dynamic Limit Order Market}.
+Working paper, 20 May 2003.
+
+\bibitem{goettler2005}
+Goettler, R.~L., Parlour, C.~A., and Rajan, U. (2005).
+Equilibrium in a dynamic limit order market.
+\emph{Journal of Finance}, 60(5), 2149--2192.
+
+\bibitem{glosten1985}
+Glosten, L.~R., and Milgrom, P.~R. (1985).
+Bid, ask and transaction prices in a specialist market with heterogeneously informed traders.
+\emph{Journal of Financial Economics}.
+Cited as presented in course Set~6.
+
+\bibitem{ricco2024}
+Ricc\'o, R., Rindi, B., and Seppi, D.~J. (2024).
+\emph{Optimal Fee Pricing}.
+Draft, 23 May 2024. SSRN~3779195.
+
+\bibitem{rindi2026}
+Rindi, B. (2026).
+Empirics: liquidity metrics.
+Lecture notes, Sets~5--6, course 21048, Bocconi University.
+
+\bibitem{sec2026faq}
+U.S.\ Securities and Exchange Commission, Division of Trading and Markets (2026).
+Frequently asked questions: Rule 605 of Regulation NMS.
+Staff guidance, 1 April 2026.
+
+\bibitem{sec2026exempt}
+U.S.\ Securities and Exchange Commission (2026).
+Order granting limited exemptions pursuant to Rule 605(b).
+Exchange Act Release No.~34-105136, 1 April 2026.
+
+\bibitem{sec2024}
+U.S.\ Securities and Exchange Commission (2024).
+Disclosure of Order Execution Information.
+Exchange Act Release No.~34-99679, 89 FR 26428 (15 April 2024).
+
+\bibitem{sec2025a}
+U.S.\ Securities and Exchange Commission (2025).
+Extension of Compliance Date for Disclosure of Order Execution Information.
+Exchange Act Release No.~34-104147.
+
+\bibitem{sec2025b}
+U.S.\ Securities and Exchange Commission (2025).
+Order approving an amendment to the National Market System plan under Rule 605.
+Exchange Act Release No.~34-103939.
+
+\end{thebibliography}
+
+\appendix
+\section{Derivation of the break-even probability}
+
+Three costs share units, with \(C_f < C_m < C_n\). Equating \(p C_f + (1-p)C_n = C_m\) yields
+\[
+p^{*} = \frac{C_n - C_m}{C_n - C_f}.
+\]
+Illustration (not an estimate): \(C_m=8\), \(C_f=2\), \(C_n=20\) gives \(p^{*}=2/3\).
+
+With \(p=qf\) and \(q\le 1\), patience at \(q=1\) requires \(f \ge p^{*}\). The recorded \(f\) is executed/covered. Adding the uncoded remainder can double-count under FAQ~31.
+
+On the IEX pool, \(C_m=15.141\), \(C_f=5.810\), \(C_n=20\) give \(p^{*}=0.342\) (or 0.243 if \(C_f=0\)). Recorded \(f=0.0034\). Pooled NYSE inputs \(C_m=11.901\), \(C_f=5.250\), \(f=0.027\) imply rejection once
+\[
+C_n > \frac{C_m - f C_f}{1-f} \approx 12.09
+\]
+basis points.
+
+\end{document}
