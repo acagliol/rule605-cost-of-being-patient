@@ -67,7 +67,7 @@ Puri, Sun, and Ye (2026), \emph{Best Execution Puzzles}, argue that conventional
 \section{Regulatory design}
 \label{sec:reg}
 
-The Commission adopted the amendments on 6~March 2024 (Release~34-99679). Release~34-104147 moved compliance to 1~August 2026. Release~34-103939 specifies the 55-field detailed file. Rule~600(b) defines executability as quote-touch after the primary open, not marketability; that definition truncates coverage relative to submission by design, so that venue comparisons emphasize handling after the order touches the NBBO. FAQ~27 states that a cancellation before executability is outside the report. FAQ~30 stops the disposition at the close of regular hours on the day the order is in scope; shares may remain outstanding at that cutoff without implying a reporting error. FAQs~29--31 address modifications, replacements, and recounts on later days, so a persistent order can generate multiple reportable order-day observations. Outstanding shares at the regular-hours cutoff are therefore an alternative scenario about life after the close, not a verified lifetime fill bound. The FAQs are staff views; they are the instructions the published files follow.
+The Commission adopted the amendments on 6~March 2024 (Release~34-99679). Release~34-104147 moved compliance to 1~August 2026. Release~34-103939 specifies the 55-field detailed file. Rule~600(b) defines executability as quote-touch after the primary open, not marketability; that definition truncates coverage relative to submission by design, so that venue comparisons emphasize handling after the order touches the NBBO. FAQ~27 states that a cancellation before executability is outside the report. FAQ~30 stops the disposition at the close of regular hours on the day the order is in scope; shares may remain neither executed nor cancelled at that cutoff without implying a reporting error. FAQs~29--31 address modifications, replacements, and recounts on later days, so a persistent order can generate multiple reportable order-day observations. Shares with no reported execution or cancellation at the regular-hours cutoff are therefore an alternative scenario about life after the close, not proof that every such share remained operationally outstanding, and not a verified lifetime fill bound. The FAQs are staff views; they are the instructions the published files follow.
 
 Two estimands should not be conflated. Venue-level disclosure asks how a market center handles an order once it is executable. The investor's strategy choice asks what happens from original submission until completion or abandonment, including waiting before executability. Rule~605 is informative for the first; Anand et al.\ (2026) show how much richer audit-trail data are required for the second.
 
@@ -180,7 +180,7 @@ IEX reports \(u\approx 0.952\) in August and \(0.964\) in September for round-lo
 
 \begin{table}[ht]
 \centering
-\caption{Round lots, August--September 2026, pooled. Unresolved~=~ outstanding at regular-hours cutoff.}
+\caption{Round lots, August--September 2026, pooled. Unresolved~=~ neither reported executed nor cancelled by the regular-hours cutoff.}
 \label{tab:venues}
 \small
 \begin{tabular}{llrrrr}
@@ -231,7 +231,7 @@ Drop top-10 IEX \(U\), NYSE & 22,139 & 0.994 & 0.959 & 0.998 & $[0.949,0.968]$ \
 \end{table}
 \FloatBarrier
 
-IEX Rule~11.190(c) supports IOC, FOK, DAY, GTX, SYS, and GTT: DAY expires at the end of the regular session (4:00~p.m.~ET), while GTX, SYS, and GTT may remain eligible through the post-market session (to 5:00~p.m.~ET). FAQ~30 stops dispositions at the regular-hours close, so outstanding interest after that boundary can raise \(u\) without implying a filing error. A July~2026 IEX filing to allow selected pegged and D-Limit orders in extended hours was not yet implemented in the sample months. NYSE and Arca also operate post-4:00~p.m.\ sessions yet report near-complete same-day cancellation, so extended hours alone cannot explain the matched gap. Order composition and reporting conventions remain admissible.
+IEX Rule~11.190(c) supports IOC, FOK, DAY, GTX, SYS, and GTT: DAY expires at the end of the regular session (4:00~p.m.~ET), while GTX, SYS, and GTT may remain eligible through the post-market session (to 5:00~p.m.~ET). FAQ~30 stops dispositions at the regular-hours close, so interest with no reported execution or cancellation after that boundary can raise \(u\) without implying a filing error. A July~2026 IEX filing to allow selected pegged and D-Limit orders in extended hours was not yet implemented in the sample months. NYSE and Arca also operate post-4:00~p.m.\ sessions yet report near-complete same-day cancellation, so extended hours alone cannot explain the matched gap. Order composition and reporting conventions remain admissible.
 
 \subsection{Economic implications: dual-benchmark illustration}
 

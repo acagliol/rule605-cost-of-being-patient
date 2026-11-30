@@ -103,6 +103,10 @@ Sections 7–8 no longer say Rule 605 “identifies” \(p\in[0,f]\); cohort-ass
 
 Added Anand, Samadi, Sokobin & Venkataraman (2026, RoF) to lit: OATS retail lifecycle vs Rule 605 aggregates. Midpoint missing diagnostic (`midpoint_missing_diagnostic.csv`): 2,625 dropped rows all have zero executions (0.54% of covered shares). Reproducibility commit prepared.
 
+## 2026-11-30 — Final wording safeguard before submit
+
+Venue disposition table caption (and related FAQ 30 sentences): “Unresolved” = neither reported executed nor cancelled by the regular-hours cutoff — not “operationally outstanding.” Essay otherwise frozen; no new analysis. Audit commit `b0c300e` is on the private GitHub remote.
+
 ## 2026-11-30 — Post-audit stance (submit without causal claim)
 
 Assessment after audit: 96% IEX unresolved is a **reproducible reporting discrepancy**; DAY-expiration / cancel coding is plausible but unconfirmed; worse IEX execution quality and Rule 605 violation are **not** established. Essay stays frozen. Central claim kept as matched, robust cross-venue disparity in reported dispositions—not a proven mechanism. Optional clarification email drafted: `docs/iex_email_rule605_methodology.md` → `regulation@iextrading.com`. Reply not required for submission. Audit commit `b0c300e` pushed to private GitHub for independent inspection.
