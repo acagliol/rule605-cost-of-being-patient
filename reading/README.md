@@ -27,6 +27,7 @@ Project notes that already extract Set 5 carefully:
 
 | File | What it is | For this essay |
 |---|---|---|
+| `Parlour_1998_Price_Dynamics_Limit_Order_Markets.pdf` | Full RFS 11(4) article | Endogenous \(p\); queue/time/order-flow; no AS needed for patterns. Reduced-form link to \(p^{*}\) |
 | `Foucault_Kadan_Kandel_2001WP_named_2005.pdf` | Local file is the **31 Oct 2001 WP**, not the 2005 RFS offprint | Market vs limit; patience; waiting cost. Your \(p^{*}\) is a reduced form of this trade-off |
 | `Goettler_Parlour_Rajan_2003draft_named_2005.pdf` | Local file is the **20 May 2003 draft** | Prop. 1: effective spread = true cost only if midpoint = consensus value |
 | `Ricco_Rindi_Seppi_2024draft.pdf` | Course theory draft (fees / tick) | Course context; **not** a Rule 605 study |
@@ -58,13 +59,14 @@ oral defense.
 
 | Topic | Where to read it |
 |---|---|
-| Market vs limit choice | FKK WP; Parlour (when obtained) |
-| Execution / non-execution risk | FKK; your essay decision section |
-| Effective vs realized spread | Set 5; `references\course_measures.md` |
+| Market vs limit choice | Parlour (1998); FKK WP |
+| Execution / non-execution risk | Parlour; FKK; your essay decision section |
+| Effective vs realized spread | Set 5; Rule 600 (receipt midpoint); `references\course_measures.md` |
 | Adverse selection vs post-trade drift | Set 6; Glosten–Milgrom (when obtained) |
-| Why order type is endogenous | Parlour abstract / body |
-| Why Rule 605 starts late and stops at close | SEC FAQs 24, 27, 30, 31 |
-| Closest prior Rule 605 empirics | Puri–Sun–Ye; Boehmer (when obtained) |
+| Why order type is endogenous | Parlour (1998) |
+| Why Rule 605 starts late and stops at close | SEC FAQs 24, 27, 30, 31; IEX Rule 11.190(c) |
+| Closest order-lifecycle empirics | Anand et al. (2026) RoF retail limit orders (OATS) |
+| Closest prior Rule 605 empirics | Puri–Sun–Ye abstract + Malinova EFA discussion; full WP still missing |
 
 ## Do not claim as new
 

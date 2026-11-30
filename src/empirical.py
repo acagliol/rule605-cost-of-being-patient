@@ -185,7 +185,9 @@ def plot_region(cm: float, cf: float, f_low: float, f_high: float, path: Path) -
     ax.set_ylabel("Non-execution cost Cn (bps)")
     ax.set_title(f"Resting NMLO, Cm={cm:.2f} bps, Cf={cf:.2f} bps")
     colorbar = fig.colorbar(image, ax=ax, ticks=[-1, 0, 1])
-    colorbar.ax.set_yticklabels(["Passive rejected", "Ambiguous", "Passive preferred"])
+    colorbar.ax.set_yticklabels(
+        ["Patience loses (even if remainder fills)", "Ambiguous", "Recorded fill wins"]
+    )
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)

@@ -71,6 +71,38 @@ The file named `Foucault_Kadan_Kandel_2005.pdf` is the 31 October 2001 working p
 
 Python `wrds.Connection` succeeded via the local pgpass file (Duo approved / session remembered). Confirmed again: no full TAQ, no Intraday Indicators, no library name containing 2026, CRSP daily max still 2025-12-31 with zero 2026 rows, MIDAS max still 2025-12-31 with zero 2026 rows. Pulled lagged CRSP characteristics for 2025-12-31 into `data/wrds/crsp_lagged_20251231.parquet` (10,686 rows, gitignored). Waiting-cost \(C_n\) still cannot be estimated from this account.
 
+## 2026-11-30 — Assessment-driven methodology revision
+
+Addressed the critical review: (1) \(C_m\)/\(C_f\) framed as calibration proxies with \(C_f\) sensitivity including zero and negative values; (2) dual benchmark \(p^{*}_{\mathrm{unc}}=f_m p^{*}_{\mathrm{cert}}\) is now central—NYSE at \(C_n=20\) is 2.7% fill vs 3.0% uncertain threshold (flips if \(C_f\le 0\)); IEX still rejects under both; (3) CRSP/Arca labels audited—no “reject” when \(C_m\ge C_n\); (4) decision-region caption aligned with coolwarm legend; (5) symbol-month OLS with symbol-clustered SE on IEX NMLO fills; (6) softened originality claim. Tables: `uncertain_ioc_breakeven.csv`, `cf_sensitivity.csv`, `decision_audit_crsp.csv`, `nmlo_fill_inference.csv`.
+
+## 2026-11-30 — Round-2 polish toward 29–30/30 path
+
+`src/final_polish.py` rebuilt: `venue_sample_summary.csv` (IEX/NYSE/Arca × Aug/Sep raw rows, symbols, NMLO covered/executed/cancelled/uncoded, IOC fills); three-venue disposition figure; discrete three-category decision-region figure; regression table with \(R^{2}=0.082\). IEX uncoded share is 0.952 (Aug) and 0.964 (Sep) with absolute uncoded covered shares \(\approx 2.68\times 10^{11}\) and \(2.75\times 10^{11}\). Essay rewritten: theoretical \(C\) vs 605 proxies; boxed \(p\in[0,f]\) and \(E[C_P]\) identified set; robust rejection / ambiguity / robust preference; full regression table and OLS/[0,1]/denominator caveats; three-venue sample table; lit expanded with theory→finding links without inventing unread Parlour body or unread Puri–Sun–Ye; softer print-benchmark language; stronger regulatory conclusion. `paper/essay.pdf` recompiled (10 pp).
+
+## 2026-11-30 — Version-3 assessment polish
+
+Addressed remaining critique without inventing unread literature: (1) PI wording now says Rule 605 identifies \(p\in[0,f]\); cost interval is conditional on maintained proxies/\(C_n\); (2) half-spread sensitivity (`half_spread_sensitivity.csv`)—IEX still rejects under all scenarios at \(C_n=20\); (3) two-panel decision figure (same-day \(f\) vs uncoded later-fill scenario); (4) restored quintile dual benchmarks (`quintile_dual_breakeven.csv`) and CRSP appendix; (5) Q5 regression investigated—equal-weight fill rises with illiquidity but share-weighted falls; Q5 has tiny covered size, low midpoints, 17.6% sub-dollar; no-log-covered robustness enlarges Q5 coef; (6) Foucault model vs empirical IOC uncertainty clarified; (7) field audit identity holds (`field_audit_iex_panel.csv`). Script: `src/v3_polish.py`. Parlour body and Puri–Sun–Ye still unread.
+
+## 2026-11-30 — Version-4 literature and measurement polish
+
+Downloaded full Parlour (1998) into `reading/01_must_read/`. Essay now links her market-vs-limit payoff comparison to \(p^{*}=(C_n-C_m)/(C_n-C_f)\) as reduced form, not structural estimation. Puri–Sun–Ye cited from NSD abstract; Malinova (2026) EFA discussion cited separately (amended 605 as future work; selective execution / non-execution caveats). Corrected effective-spread midpoint to Rule 600 order-receipt NBBO (not execution). Sign-adjusted Cf scenarios including \(C_f=-RS/2\): IEX still rejects; NYSE uncertain-IOC flips (`sign_adjusted_cf_sensitivity.csv`). IEX Rule 11.190(c) DAY/GTX/SYS/GTT + FAQ 30 regular-hours clock as partial remainder channel; de-emphasized GTC. Data-audit note: `docs/data_audit_v4.md`. Rindi email draft for full PSY WP: `docs/rindi_email_puri_sun_ye.md`. Script: `src/v4_polish.py`.
+
+## 2026-11-30 — Version-5 field audit and conditional conclusions
+
+Field-level reconciliation \(U=C-X_{\mathrm{rcv}}-X_{\mathrm{away}}-K\) for round-lot LNNNN all venues/months (`field_reconciliation_nmlo.csv`): IEX away share of executions <0.04%; U/C still 0.952/0.964. Critical \(C_n\) for uncertain-IOC (`critical_cn_thresholds.csv`): IEX 15.56 bps (full), 7.65 (half Cm), 16.09 (\(C_f=-RS\)). RS interpretation corrected to reported-order buy/sell direction (positive RS = cost to that customer). Fractional logit: Q5 flips negative with log mid or excl. subdollar. CRSP compact table in appendix. Pegged-order extended-hours filing (July 2026) not implemented in Aug–Sep sample. Abstract/conclusion reorganized: measurement primary; ranking secondary/conditional. Script: `src/v5_polish.py`.
+
+## 2026-11-30 — Version-6 final polish
+
+Fixed FAQ 24 mis-cite (now Rule 600(b), FAQ 27, FAQ 30; FAQs 29–31 for recount/modify). \(p=qf\) framed as maintained same-day share-weighted cohort assumption, not lifetime fill. Exact integer recon appendix. Fractional-logit table in main text; Q5 language softened to “consistent with composition.” CRSP ticker-match: matched symbols = 91.8% of NMLO covered shares (`crsp_match_covered_volume.csv`); PERMNO crosswalk unavailable. README reproduce path updated with v3–v5 polish.
+
+## 2026-11-30 — Version-7 polish
+
+Sections 7–8 no longer say Rule 605 “identifies” \(p\in[0,f]\); cohort-assumption wording only. Common-sample frac-logit: baseline on mid-nonmissing \(N=19663\) gives Q5 \(\approx 0\) (\(t=-0.02\)); plus log mid \(\to -1.33\). Unrounded anchors CSV. Contribution language: large reproducible disposition gap, not IEX-design causality.
+
+## 2026-11-30 — Version-8 final polish
+
+Added Anand, Samadi, Sokobin & Venkataraman (2026, RoF) to lit: OATS retail lifecycle vs Rule 605 aggregates. Midpoint missing diagnostic (`midpoint_missing_diagnostic.csv`): 2,625 dropped rows all have zero executions (0.54% of covered shares). Reproducibility commit prepared.
+
 ## 2026-11-29 — Journal-style rewrite and project organize
 
 `paper/essay.tex` rewritten toward article structure: contribution-led abstract/intro, related literature, regulatory design, data (IEX/NYSE/Arca), framework, results, identification, conclusion. Keywords added; course-slide voice reduced; ARCA in venue table; limitations cleaned. `README.md` points to the submission PDF and reproduce commands. No new estimates; no TAQ/Alpaca \(C_n\).

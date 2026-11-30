@@ -47,14 +47,19 @@ Course PDFs stay **outside** this folder (`../` and `../reading_course_sets/`).
 ## Reproduce (public files)
 
 ```bash
-python -m src.download_iex
+python -m pip install -r requirements.txt
+python -m src.download_iex             # or place Aug/Sep zips under data/raw/
 python -m src.preprocess
 python -m src.empirical
 python -m src.decision_by_quintile
 python -m src.cross_exchange
 python -m src.arca_breakeven
 python -m src.crsp_robustness          # needs data/wrds/ from WRDS pull
+python -m src.v3_polish
+python -m src.v4_polish
+python -m src.v5_polish                # field recon, critical Cn, frac-logit
 python -m pytest tests/test_execution_model.py -q
 ```
 
+Exact reconciliation integers: `results/tables/field_reconciliation_nmlo.csv`.  
 WRDS credentials and extracts never go in git. Library request draft: `docs/library_email_draft.md`.
