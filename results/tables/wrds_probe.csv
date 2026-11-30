@@ -1,0 +1,22 @@
+check,detail,ok
+auth_user,ok,True
+n_libraries,275,True
+interesting_libraries,"crsp,crsp_a_ccm,crsp_a_indexes,crsp_a_stock,crsp_q_indexhist,crsp_q_mutualfunds,crsp_q_stock,crspq,crspsamp,crspsamp_all,crspsamp_mf,midas,secsamp,secsamp_all,taqmsamp,taqmsamp_all,taqsamp,taqsamp_all,trsamp_dsecon,wrds_sec_search,wrdsapps,wrdsapps_backtest_basic,wrdsapps_bondret,wrdsapps_eushort,wrdsapps_evtstudy_int,wrdsapps_evtstudy_int_ginsight,wrdsapps_evtstudy_lr,wrdsapps_evtstudy_us,wrdsapps_finratio,wrdsapps_finratio_ccm,wrdsapps_link_comp_eushort,wrdsapps_link_crsp_bond,wrdsapps_link_crsp_comp_bdx,wrdsapps_link_crsp_factset,wrdsapps_link_crsp_optionm,wrdsapps_link_crsp_taq,wrdsapps_link_supplychain,wrdsapps_patents,wrdsapps_plink_boardex_ciq,wrdsapps_plink_exec_boardex,wrdsapps_plink_exec_ciq,wrdsapps_subsidiary,wrdsapps_windices,wrdsappssamp_all,wrdssec,wrdssec_all,wrdssec_bow,wrdssec_common,wrdssec_insiders,wrdssec_midas,wrdssec_secsa",True
+crsp.stkdlysecuritydata_max,2025-12-31,True
+crsp.dsf_max,2024-12-31,True
+tables_taqmsamp,"n=58; sample=['arca_idf_x100_20211004', 'arca_idf_x100_20211005', 'arca_idf_x101_20211004', 'arca_idf_x101_20211005', 'arca_idf_x102_20211004', 'arca_idf_x102_20211005', 'arca_idf_x103_20211004', 'arca_idf_x103_20211005', 'arca_idf_x104_20211004', 'arca_idf_x104_20211005', 'arca_idf_x105_20211004', 'arca_idf_x105_20211005']",True
+tables_taqmsamp_all,"n=58; sample=['arca_idf_x100_20211004', 'arca_idf_x100_20211005', 'arca_idf_x101_20211004', 'arca_idf_x101_20211005', 'arca_idf_x102_20211004', 'arca_idf_x102_20211005', 'arca_idf_x103_20211004', 'arca_idf_x103_20211005', 'arca_idf_x104_20211004', 'arca_idf_x104_20211005', 'arca_idf_x105_20211004', 'arca_idf_x105_20211005']",True
+tables_taqsamp,"n=64; sample=['arca_idf_x101_20211004', 'arca_idf_x101_20211005', 'arca_idf_x102_20211004', 'arca_idf_x102_20211005', 'arca_idf_x103_20211004', 'arca_idf_x103_20211005', 'arca_idf_x104_20211004', 'arca_idf_x104_20211005', 'arca_idf_x105_20211004', 'arca_idf_x105_20211005', 'arca_idf_x110_20211004', 'arca_idf_x110_20211005']",True
+tables_taqsamp_all,"n=14; sample=['cq0002', 'cq_20080107', 'cq_20080108', 'cq_20080109', 'cq_20080110', 'cq_20080111', 'ct0002', 'ct_20080107', 'ct_20080108', 'ct_20080109', 'ct_20080110', 'ct_20080111']",True
+tables_wrdsapps_link_crsp_taq,n=1; sample=['tclink'],True
+all_taqish_libs,"taqmsamp,taqmsamp_all,taqsamp,taqsamp_all,wrdsapps_link_crsp_taq",True
+taqsamp.ctm,"Execution failed on sql 'select min(date) as mind, max(date) as maxd from taqsamp.ctm': (psycopg2.errors.UndefinedTable) relation ""taqsamp.ctm"" does not exist
+LINE 1: select min(date) as mind, max(dat",False
+taqmsamp.ctm_sample,"Execution failed on sql 'select min(date) as mind, max(date) as maxd from taqmsamp.ctm_sample': (psycopg2.errors.UndefinedTable) relation ""taqmsamp.ctm_sample"" does not exist
+LINE 1: select min(date) ",False
+taqmsamp.ctm,"Execution failed on sql 'select min(date) as mind, max(date) as maxd from taqmsamp.ctm': (psycopg2.errors.UndefinedTable) relation ""taqmsamp.ctm"" does not exist
+LINE 1: select min(date) as mind, max(d",False
+midas.security_max,2025-12-31,True
+wrdssec_midas.security_max,2025-12-31,True
+taq_crsp_link,min=1993-01-31 max=2014-12-31,True
+crsp_lagged_extract,rows=10686 path=data/wrds/crsp_lagged_20251231.parquet,True

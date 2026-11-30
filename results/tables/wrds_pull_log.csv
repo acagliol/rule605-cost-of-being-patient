@@ -1,0 +1,12 @@
+extract,detail,rows
+crsp_daily_max,2025-12-31,1
+crsp_dsf_max,2024-12-31,1
+midas_max,2025-12-31,1
+crsp_2026_rows,0,1
+midas_2026_rows,0,1
+crsp_lagged_20251231,data/wrds/crsp_lagged_20251231.parquet,10686
+crsp_ticker_unique,data/wrds/crsp_lagged_ticker_unique.parquet,10668
+midas_202512,data/wrds/midas_202512.parquet,185830
+midas_20251231_ticker,data/wrds/midas_20251231_ticker.parquet,8469
+taqsamp_tables,n=64,64
+taqmsamp_tables,n=58,58

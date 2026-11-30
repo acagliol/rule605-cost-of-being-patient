@@ -1,0 +1,7 @@
+parameter,value
+Cm_marketable_ioc_effective_spread_bps,15.141360479125101
+nmlo_realized_spread_1min_bps,5.809957288651192
+Cf_used_in_region_bps,5.809957288651192
+f_low_executed_over_covered,0.0034213916114085394
+f_high_if_residual_eventually_executes,0.9612207004188223
+illustrative_pstar_cn20,0.34239780807629927
