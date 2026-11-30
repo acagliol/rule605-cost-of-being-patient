@@ -1,0 +1,7 @@
+pandas
+numpy
+requests
+wrds
+matplotlib
+scipy
+statsmodels
