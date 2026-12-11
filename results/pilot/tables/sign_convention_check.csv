@@ -1,0 +1,12 @@
+order_type,horizon,definition,share_positive_pairs,vw_realized_bps,n_pairs
+NMLO,50ms,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.41795899841137757,1.1039483637334597,52876
+NMLO,1s,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.4481995612376125,1.9456540986213453,52876
+NMLO,15s,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.514448899311597,3.446135223801166,52876
+NMLO,1min,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.5247938573265754,3.9192328828117144,52876
+NMLO,5min,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.49984870262500947,4.011393961503768,52876
+IOC,50ms,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.7489787427188138,5.131205416790788,52876
+IOC,1s,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.7074854376276571,3.5956298086658802,52876
+IOC,15s,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.6009720856343143,0.2285858608012443,52876
+IOC,1min,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.5562637113246085,-0.9423128464858398,52876
+IOC,5min,Buy: 2(P - M_later); Sell: 2(M_later - P); positive = cost to reported order,0.5533323246841667,-1.424957480353692,52876
+NOTE,delta,DeltaRS = RS_5min - RS_50ms; positive means later midpoint moved against the reported order relative to 50ms,0.5502118163249867,,52876

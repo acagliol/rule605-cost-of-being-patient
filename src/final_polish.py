@@ -85,6 +85,7 @@ def venue_sample_summary() -> pd.DataFrame:
 
 
 def three_venue_disposition_plot(summary: pd.DataFrame) -> None:
+    """Two-panel chart: unresolved share (main contrast) and executed vs cancelled."""
     pooled = (
         summary.groupby("venue", as_index=False)
         .agg(
@@ -100,27 +101,50 @@ def three_venue_disposition_plot(summary: pd.DataFrame) -> None:
     order = ["IEX", "NYSE", "Arca"]
     pooled = pooled.set_index("venue").loc[order].reset_index()
 
-    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.8))
+
+    # Left: the paper's main contrast.
+    ax = axes[0]
+    y = np.arange(len(order))
+    vals = pooled["uncoded_share"].to_numpy() * 100
+    colors = ["#b2182b", "#4d4d4d", "#4d4d4d"]
+    ax.barh(y, vals, color=colors, height=0.55)
+    ax.set_yticks(y)
+    ax.set_yticklabels(order)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 105)
+    ax.set_xlabel("Unresolved share (%)")
+    ax.set_title("Unresolved by regular-hours cutoff")
+    for yi, v in zip(y, vals):
+        # Keep tiny-bar labels readable instead of sitting on the axis.
+        label_x = v + 1.5 if v >= 5 else 3.0
+        ax.text(label_x, yi, f"{v:.1f}%", va="center", fontsize=9)
+
+    # Right: executed share on its own scale (cancelled is near 100% at NYSE/Arca).
+    ax = axes[1]
     x = np.arange(len(order))
-    w = 0.55
-    ax.bar(x, pooled["exec"], w, label="Executed", color="#2c7bb6")
-    ax.bar(x, pooled["cancel"], w, bottom=pooled["exec"], label="Cancelled", color="#fdae61")
-    ax.bar(
-        x,
-        pooled["uncoded_share"],
-        w,
-        bottom=pooled["exec"] + pooled["cancel"],
-        label="Unresolved at regular-hours cutoff",
-        color="#d7191c",
-    )
+    exec_pct = pooled["exec"].to_numpy() * 100
+    cancel_pct = pooled["cancel"].to_numpy() * 100
+    ax.bar(x, exec_pct, width=0.55, color="#2166ac")
     ax.set_xticks(x)
     ax.set_xticklabels(order)
-    ax.set_ylabel("Share of covered executable NMLO shares")
-    ax.set_ylim(0, 1.05)
-    ax.legend(frameon=False, loc="upper right")
-    ax.set_title("Executable non-marketable disposition, Aug–Sep 2026")
+    ax.set_ylabel("Executed share (%)")
+    ax.set_ylim(0, max(exec_pct) * 1.35)
+    ax.set_title("Same-day executed share")
+    for xi, e, c in zip(x, exec_pct, cancel_pct):
+        ax.text(xi, e + max(exec_pct) * 0.04, f"{e:.1f}%", ha="center", fontsize=9)
+        ax.text(
+            xi,
+            e + max(exec_pct) * 0.18,
+            f"cancel {c:.1f}%",
+            ha="center",
+            fontsize=7,
+            color="#666666",
+        )
+
+    fig.suptitle("Round-lot executable NMLO disposition, August and September 2026", fontsize=11)
     fig.tight_layout()
-    fig.savefig(FIGURES / "three_venue_nmlo_disposition.png", dpi=160)
+    fig.savefig(FIGURES / "three_venue_nmlo_disposition.png", dpi=180)
     plt.close(fig)
 
 

@@ -103,6 +103,14 @@ Sections 7–8 no longer say Rule 605 “identifies” \(p\in[0,f]\); cohort-ass
 
 Added Anand, Samadi, Sokobin & Venkataraman (2026, RoF) to lit: OATS retail lifecycle vs Rule 605 aggregates. Midpoint missing diagnostic (`midpoint_missing_diagnostic.csv`): 2,625 dropped rows all have zero executions (0.54% of covered shares). Reproducibility commit prepared.
 
+## 2026-11-30 — Pre-submit wording + layout (9 pp)
+
+Softened conclusion: matched disposition differences ≠ established reporting-convention differences or execution-quality ranking. Removed near-blank final page (9 pp). Synced `submission/essay.pdf`. Stop editing.
+
+## 2026-11-30 — Final academic revision (10 pp) + submission package
+
+Rewrote `paper/essay.tex` to the focused structure: lit+framework merged; matched dispositions as main results; patient-execution / \(p=qf\) secondary; frac-logit/quintile/CRSP tables removed from main text; cost sensitivities to appendix. Anand pages corrected to 459–488. Compiled `paper/essay.pdf` (10 pp). Created `submission/` with `essay.pdf` and minimal `replication/` (public-data path only). **Not pushed** pending user instruction.
+
 ## 2026-11-30 — Final wording safeguard before submit
 
 Venue disposition table caption (and related FAQ 30 sentences): “Unresolved” = neither reported executed nor cancelled by the regular-hours cutoff — not “operationally outstanding.” Essay otherwise frozen; no new analysis. Audit commit `b0c300e` is on the private GitHub remote.
@@ -154,3 +162,98 @@ The criticism that “waiting loses” is already known is right about the logic
 ## 2026-11-28 — Abstract, implications, conclusion
 
 `paper/manuscript.md` now answers the question in a conclusion. NYSE’s observed conditional fill rejects patience when the stated missing-trade cost exceeds about 12 basis points. IEX’s open residual leaves the same decision as a region. The regulatory section states what an added field would identify and what it would not recover. EDGA remains unavailable. No new estimates were computed.
+
+## 2026-12-04 — Realized-spread path pilot (no essay rewrite)
+
+Question tested: do matched patient (LNNNN) and marketable IOC (LYNYN) executions show different post-trade realized-spread paths, and does that gap vary with liquidity?
+
+Design (script `src/rs_path_pilot.py`; outputs only under `results/pilot/`):
+- Match round-lot cells on venue, month, Symbol, OrderSize where both order types have executions and non-missing RS at 50 ms and 5 min.
+- Primary outcome \(\Delta RS = RS_{5min}-RS_{50ms}\); also full five-horizon profiles.
+- Price filters: full sample, symbol-month mid \(\ge \$1\), mid \(\ge \$5\).
+- IEX primary (processed panel quintiles); NYSE independent (quintiles rebuilt from marketable quoted %).
+- August and September separate and pooled.
+- Share-weighted means with stock-clustered bootstrap CIs (400 draws, seed 6052026). Pair weight = NMLO executed + IOC executed.
+- Sign convention recorded in `results/pilot/tables/sign_convention_check.csv`: positive RS is a cost to the reported order (Rule 600 buy/sell definition). Positive \(\Delta RS\) means the later midpoint moved against that order relative to the 50 ms mark.
+- Essay (`paper/essay.tex` / submission PDF) not modified; existing `results/tables` empirical outputs not overwritten.
+
+Main matched results (IEX, all months, mid \(\ge \$1\), pair weights):
+- Q1–Q4: NMLO \(\Delta RS\) positive and rising with illiquidity; IOC \(\Delta RS\) negative and more negative with illiquidity; \(\Delta\Delta RS=\Delta RS_{NMLO}-\Delta RS_{IOC}\) positive with CIs excluding 0.
+- Magnitudes (bps): Q1 1.7 [1.0, 2.6]; Q2 8.7 [5.4, 11.2]; Q3 18.2 [3.6, 30.1]; Q4 33.1 [17.7, 45.6]; Q5 26.7 [−7.7, 60.4] (CI includes 0).
+- Same qualitative Q1–Q4 pattern in August and September separately. IEX Q5 flips across months (Aug NMLO \(\Delta RS\) −16.7; Sep +20.9).
+- NYSE mid \(\ge \$1\): same sign pattern, smaller magnitudes, Q1–Q5 CIs exclude 0 (Q4 \(\Delta\Delta RS\) ≈ 7.3 bps).
+- \$5 filter: Q1–Q2 stable; IEX Q3 NMLO \(\Delta RS\) collapses toward 0; Q4–Q5 magnitudes move. Pattern is directionally alive but composition-sensitive in thinner names.
+- Selection: matching retains nearly all NMLO executed shares under the mid\(\ge\$1\) filter; matched vs all-executed \(\Delta RS\) levels are almost identical. Matching does not create the pattern. Matched IOC cells are larger on average (higher mean log executed size).
+- Profile levels matter for interpretation: IOC \(\Delta RS<0\) is largely decay from a high positive 50 ms RS toward a smaller (often negative) 5 min RS. IEX NMLO Q5’s large positive \(\Delta RS\) is partly a climb out of a deeply negative 50 ms RS, not a simple “picked-off” level story.
+
+Limitations kept explicit:
+- Conditional on execution; order type is chosen; not causal.
+- Realized spread \(\neq\) pure adverse selection (inventory, temporary impact, fees, volatility).
+- \(\Delta RS\) is a change in a post-trade midpoint benchmark path, not an execution-cost level.
+- Venue and price-filter magnitudes differ; IEX illiquid cells remain noisy.
+
+Pilot verdict for the research-question choice: **do not pivot the submission essay.** The opposite-path pattern is real for Q1–Q4 after matching, but the economic narrative is weaker than hoped once levels, IOC mean-reversion, Q5 instability, and NYSE compression are faced. The frozen matched-disposition essay remains the more distinctive, defensible submission; this pilot is archived as a possible extension, not a replacement.
+
+## 2026-12-04 — Integrate RS-path pilot as Section 5.1 (no question change)
+
+Kept the research question and matched-disposition primary result. Expanded Section 5 into (5.1) matched \(\Delta RS\) post-trade evidence and (5.2) partial identification / break-evens. Added one IEX mid\(\ge\$1\) five-row table (Q1--Q5 with CIs); no new main-text figures. Abstract, roadmap, and conclusion updated to the joint reading: reports informative after execution, incomplete before. Date set to 4 December 2026. Compiled `paper/essay.pdf` to **11 pages**; synced `submission/essay.pdf`. Pilot outputs remain under `results/pilot/` and `src/rs_path_pilot.py`. Not pushed.
+
+## 2026-12-04 — Three pre-submit wording/layout fixes
+
+(1) Softened intro: reported disposition differences raise interpretation questions (no claim that comparable objects ``fail''). (2) Conclusion: contrast ``partly driven by declining marketable IOC realized spreads'' (no identified mean reversion). (3) Merged appendix sections, trimmed end matter, slightly smaller figures; compiled to **10 pages**. Synced `submission/essay.pdf`. Not pushed.
+
+## 2026-12-05 — Restyle as course report
+
+Rewrote `paper/essay.tex` as a report rather than a journal article: full name Alejo Francisco Cagliolo; removed exchange-student line; plainer voice; dropped FAQ-number stacking, course-slide citations, python/file asides, and the bottom appendix; folded cost thresholds into the patient-execution section; slimmed references to five items actually used. Synced `submission/essay.pdf` (8 pages). Not pushed.
+
+## 2026-12-05 — Stronger framing + clearer matched-gap figure
+
+Replaced the near-spike histogram with matched medians plus share of pairs by gap size. Rewrote report prose to present the disposition gap as a venue-level same-day reporting difference (leading reading: end-of-day resting / DAY-style treatment) rather than a repeated ``unknown mechanism'' limitation. References checked (Anand et al. RoF 2026, 459-488). Compiled 8-page PDF; synced submission.
+
+## 2026-12-05 — Structural rewrite: RS main, disposition as caveat
+
+Retitled to *Patient Execution and Post-Trade Price Dynamics under the Revised SEC Rule 605*. Main question is matched post-trade \(\Delta RS\) by liquidity; Table of matched \(\Delta RS\) and five-horizon profiles are the centerpiece; month/NYSE/\$5 robustness condensed; break-evens removed; 96% disposition gap reduced to a short measurement caution. New figures: `matched_delta_rs_main.png`, `matched_rs_profiles_main.png`. Compiled and synced submission PDF.
+
+## 2026-12-05 — Four pre-submit fixes on RS-centered report
+
+(1) Explicit Q4 \$5-filter magnitude drop 33.1 to 14.7 bps; direction more robust than size. (2) Matching does not equate execution times, side, or unobserved conditions. (3) Fees removed from midpoint-movement list; informed trading / temporary impact / inventory / market moves. (4) Added SEC FAQs (1 Apr 2026) and Release 34-103939; footnote on adjusted RS observation times. Synced submission PDF.
+
+## 2026-12-05 — Spread-scaled pilot + interpretive essay update
+
+Phase 1 audit: RS sign/fees/halt footnote already sound; matching selection caveats present; Q4 \$5 sensitivity already stated. Phase 2: `src/rs_spread_scaled_pilot.py` builds cell-level \(G=\Delta\Delta RS/\text{IOC quoted bps}\). IEX mid\(\ge\$1\): G ≈ 0.42, 0.83, 0.80, 0.77, 0.33 (Q1–Q5); steep raw bps gradient flattens after scale. Recommendation: include as limitation. Essay robustness/conclusion updated; synced PDF.
+
+## 2026-12-05 — Two final wording fixes
+
+(1) Spread-scaled \(G\): cell-level ratio then weighted average; framed as scale-adjusted descriptive check, not independent liquidity test. (2) Close/halt footnote: adjusted observation times may apply; monthly aggregates cannot isolate those cases (no unsupported robustness claim). Synced submission PDF.
+
+## 2026-12-05 — Interpretation polish; keep RS essay
+
+Decision after odd-lot / midpoint / speed-quality pilots: retain realized-spread report as sole submission content; archive those three experiments as independent exercises (do not fold into the essay). Strengthened (1) economic intuition for opposite RS paths, (2) matching/selection, mid-$5, and G as average-of-ratios scale check, (3) disposition as measurement caution only, not IEX quality. Synced submission PDF.
+
+## 2026-12-05 — Adversarial review follow-ups
+
+Fixed Aug Q1 CI rounding ([0.05, 2.19]); clarified mid≥$5 Q1 identical because all Q1 clear $5; named LNNNN/LYNYN and empty ES/quoted for NMLO; stated within-month quintile cuts. Core RS algebra/signs/weights/G already clean.
+
+## 2026-12-05 — Rule 605 data inventory recheck
+
+Local usable revised detailed files remain IEX and NYSE/Arca **August–September 2026** only.
+
+Live recheck of IEX `IEXG_202610.zip`: still 3,266,101 bytes, still contains legacy `V_202603.dat` (26 fields, month code 202603). IEX `202611`/`202612` return HTTP 403 (not posted). IEX page lists through October 2026; no November file yet (due by end of December under 605(a)(6)).
+
+NYSE Group S3 now has real October 2026 detailed zips (`XNYS202610.zip`, `ARCX202610.zip`, posted 2026-11-30). Downloaded for archive. Cannot yet extend the **primary** IEX matched sample with October without a valid IEX revised file; using NYSE-only October would be a robustness add-on, not a sample expansion of the main design.
+
+## 2026-12-05 — Sign-correct economic interpretation
+
+Replaced temporary-impact-unwinding story with reported-order sign convention: declining marketable RS = midpoint continuation favoring liquidity demand; rising passive RS = midpoint move against the resting side. Abstract leads with opposite-path + G findings; limitations consolidated; bibliography without bullets. Numbers unchanged. Synced submission PDF.
+
+## 2026-12-05 — Final two presentation fixes
+
+(1) Bibliography/float spacing tightened; figures slightly narrower; document now 6 pages (no empty last page; body font unchanged). (2) Section 2: NMLO coverage begins at executability, not a blanket Rule 605 claim. Submission PDF synced. Stop editing.
+
+## 2026-12-05 — Sign-asymmetry and weight robustness
+
+Diagnostic `sign_side_and_weight_robustness.csv`: matched IEX mid≥$1, Σ(ΔRS_NMLO+ΔRS_IOC) is about -0.5 bps (Q1) and -9.7 (Q4), so |IOC| > |NMLO| (not a pure opposite-side mirror). Equal-weight ΔΔRS ≈ 1.0 / 8.6 in Q1/Q4; min-exec ≈ 1.6 / 27.5. Essay updated: mechanical sign alternative stated, asymmetry as contribution, Rindi (2008) informed LP caveat, balanced weights. Synced PDF.
+
+## 2026-12-05 — Soften mirror-test identification claim
+
+Removed language that the opposite-side mirror is ruled out. Unequal magnitudes framed as descriptive asymmetry across distinct executed populations; may still reflect signing/timing/selection. Weight robustness: direction vs magnitude distinguished; equal/min-exec Q1–Q4 CIs added (all exclude 0). Synced PDF.

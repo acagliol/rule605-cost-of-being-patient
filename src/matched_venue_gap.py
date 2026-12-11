@@ -245,16 +245,49 @@ def main() -> None:
     FIGURES.mkdir(parents=True, exist_ok=True)
     pair = paired_frame(iex_sm, nyse_sm, ["month", "Symbol"])
     pair.to_csv(TABLES / "matched_iex_nyse_stock_month_pairs.csv", index=False)
-    fig, ax = plt.subplots(figsize=(7.2, 4.2))
-    ax.hist(pair["du"], bins=40, color="#2c7bb6", edgecolor="white", linewidth=0.4)
-    ax.axvline(pair["du"].median(), color="#d7191c", lw=1.5, label=f"Median = {pair['du'].median():.3f}")
-    ax.axvline(0.0, color="black", lw=0.8, ls="--")
-    ax.set_xlabel(r"$\Delta u = u_{\mathrm{IEX}}-u_{\mathrm{NYSE}}$ (stock–month pairs)")
-    ax.set_ylabel("Number of matched pairs")
-    ax.set_title("Matched unresolved-share gap, IEX vs NYSE")
-    ax.legend(frameon=False)
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.9))
+    ax = axes[0]
+    med_iex = float(pair["u_L"].median()) * 100
+    med_nyse = float(pair["u_R"].median()) * 100
+    x = np.arange(2)
+    ax.bar(x, [med_iex, med_nyse], color=["#b2182b", "#4d4d4d"], width=0.55)
+    ax.set_xticks(x)
+    ax.set_xticklabels(["IEX", "NYSE"])
+    ax.set_ylabel("Median unresolved share (%)")
+    ax.set_ylim(0, 110)
+    ax.set_title("Matched stock-month medians")
+    for xi, v in zip(x, [med_iex, med_nyse]):
+        ax.text(xi, v + 2, f"{v:.1f}%", ha="center", fontsize=10)
+
+    ax = axes[1]
+    du = pair["du"].to_numpy()
+    cats = [
+        ("IEX higher by 0.99+", float((du >= 0.99).mean()) * 100),
+        ("IEX higher by 0.90 to 0.99", float(((du >= 0.90) & (du < 0.99)).mean()) * 100),
+        ("IEX higher by less than 0.90", float(((du > 0) & (du < 0.90)).mean()) * 100),
+        ("NYSE higher or equal", float((du <= 0).mean()) * 100),
+    ]
+    y = np.arange(len(cats))
+    heights = [c[1] for c in cats]
+    ax.barh(y, heights, color=["#b2182b", "#ef8a62", "#fddbc7", "#4d4d4d"], height=0.6)
+    ax.set_yticks(y)
+    ax.set_yticklabels([c[0] for c in cats], fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Share of matched pairs (%)")
+    ax.set_title("How often the gap is large")
+    for yi, v in zip(y, heights):
+        ax.text(min(v + 1.2, 88), yi, f"{v:.1f}%", va="center", fontsize=9)
+
+    n = len(pair)
+    med = float(pair["du"].median())
+    frac = float((du > 0).mean()) * 100
+    fig.suptitle(
+        f"Matched IEX vs NYSE unresolved shares (N = {n:,}; median gap = {med:.3f}; IEX higher in {frac:.1f}%)",
+        fontsize=10,
+    )
     fig.tight_layout()
-    fig.savefig(FIGURES / "matched_unresolved_gap_hist.png", dpi=160)
+    fig.savefig(FIGURES / "matched_unresolved_gap_hist.png", dpi=180)
     plt.close(fig)
 
     conc = concentration(iex_sm)

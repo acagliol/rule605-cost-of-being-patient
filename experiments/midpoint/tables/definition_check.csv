@@ -1,0 +1,3 @@
+code,label,rule600,marketable_at_receipt,effective_quoted_required,filled_order_cnt_required,residual_expected,exec_over_covered_interpretation
+LNYYN,midpoint_or_better_ioc,Midpoint-or-better limit + IOC,False,True,True,near_zero,conditional_execution_rate_for_covered_ioc_shares
+LYNYN,marketable_ioc,Marketable limit + IOC,True,True,False,near_zero,conditional_execution_rate_for_covered_ioc_shares
